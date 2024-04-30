@@ -1,16 +1,15 @@
-# System-configuration
 
-How to use this files for your fresh install please refer this [reference](https://www.wangzerui.com/2017/03/06/using-git-to-manage-system-configuration-files/)
+How to use these files for your fresh install please refer to this [reference](https://www.wangzerui.com/2017/03/06/using-git-to-manage-system-configuration-files/)
 
 ## software programs used
 
-- screenshot : maim
+- screenshot: maim
 - autorandr and xrander for display management
 - tlp for power management
-- music : Spotify
+- music: Spotify
 - shell: zsh
   - wrapper: ohmyzsh
-  Note: To use work related shell variables and create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
+  Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
 - font used in vs code is fir code
   - <https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions>
   - [font awesome 6](https://fontawesome.com/download)
@@ -20,7 +19,7 @@ How to use this files for your fresh install please refer this [reference](https
   - `sudo apt install arc-theme`
     - <https://github.com/horst3180/arc-theme>
   - <https://unix.stackexchange.com/questions/150853/how-to-set-gtk-icon-theme-in-i3>
-- window manager : i3
+- window manager: i3
 - video editing : [kdenlive](https://kdenlive.org/en/)
 - i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
   - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
@@ -36,7 +35,7 @@ How to use this files for your fresh install please refer this [reference](https
 - wallpaper: feh
 - menu: [Rofi](https://github.com/davatorium/rofi)
   - `sudo apt install papirus-icon-theme`
-  - clip board can be managed in rofi [green clip](https://github.com/erebe/greenclip), save this in the /usr/bin
+  - clipboard can be managed in rofi [green clip](https://github.com/erebe/greenclip), save this in the /usr/bin
   - themes can be found here <https://github.com/lr-tech/rofi-themes-collection>
 - speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
 - clipboard utility: copyq
