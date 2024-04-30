@@ -1,0 +1,91 @@
+# System-configuration
+
+How to use this files for your fresh install please refer this [reference](https://www.wangzerui.com/2017/03/06/using-git-to-manage-system-configuration-files/)
+
+## software programs used
+
+- screenshot : maim
+- autorandr and xrander for display management
+- tlp for power management
+- music : Spotify
+- shell: zsh
+  - wrapper: ohmyzsh
+  Note: To use work related shell variables and create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
+- font used in vs code is fir code
+  - <https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions>
+  - [font awesome 6](https://fontawesome.com/download)
+    - move fonts to `~/.fonts` or `/usr/local/share/fonts/.` for installation and run `fc-cache -fv` to refresh font cache
+- theme used in gtk
+  - <https://github.com/lassekongo83/adw-gtk3>
+  - `sudo apt install arc-theme`
+    - <https://github.com/horst3180/arc-theme>
+  - <https://unix.stackexchange.com/questions/150853/how-to-set-gtk-icon-theme-in-i3>
+- window manager : i3
+- video editing : [kdenlive](https://kdenlive.org/en/)
+- i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
+  - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
+  - fonts can be added with unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
+- input method: [ibus](https://github.com/ibus/ibus)
+- Malayalam input method : [varnam project](https://varnamproject.github.io/#)
+- emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
+  - also need
+    `sudo apt install python-levenshtein`  
+    `sudo apt install fonts-noto-color-emoji`
+- phone connectivity: KDE connect
+  - `sudo apt install kdeconnect fam qt5-qmltooling-plugins voikko-fi phonon4qt5-backend-gstreamer hspell`
+- wallpaper: feh
+- menu: [Rofi](https://github.com/davatorium/rofi)
+  - `sudo apt install papirus-icon-theme`
+  - clip board can be managed in rofi [green clip](https://github.com/erebe/greenclip), save this in the /usr/bin
+  - themes can be found here <https://github.com/lr-tech/rofi-themes-collection>
+- speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
+- clipboard utility: copyq
+- file search [fzf](https://github.com/junegunn/fzf)
+- man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
+- terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
+- terminal [kitty](https://sw.kovidgoyal.net/kitty/)
+  - make kitty available in all update alternatives `x-terminal-emulator`
+    `sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /home/prinzpiuz/.local/bin/kitty 100`
+  - setting theme in kitty
+    `kitty +kitten themes`
+  - enable image viewing in terminal
+    `kitty +kitten icat image.jpeg`
+    `kitten icat image.jpeg`
+- for notification deamon [dunst](https://github.com/dunst-project/dunst)
+- screensaver is [Xscreensaver](https://packages.debian.org/bullseye/xscreensaver)
+  - current screensaver [Gluqlo: Fliqlo for Linux](https://github.com/alexanderk23/gluqlo)
+- Antivirus [clamAV](https://www.clamav.net/)
+  - [Documentation](https://docs.clamav.net/)
+  - [Archwiki](https://wiki.archlinux.org/title/ClamAV)
+- Disk Health, Checking [S.M.R.T](https://wiki.archlinux.org/title/S.M.A.R.T.)
+  
+## How To Set up
+
+- <https://askubuntu.com/questions/148932/how-can-i-get-a-list-of-all-repositories-and-ppas-from-the-command-line-into-an>
+
+- <https://superuser.com/questions/6338/how-do-you-track-which-packages-were-installed-on-ubuntu-linux/6932#6932>
+
+- <https://superuser.com/questions/434939/match-a-line-until-a-but-without-the-when-parsing-a-file-with-a-regex>
+
+- To set USB microphone as default one
+
+  - set `set-default-source` in `/etc/pulse/default.pa`
+
+- sources can be listed with this command
+
+  - `pacmd list-sources | grep -e device.string -e 'name:'`
+
+- Lid closing
+
+  - `cat /etc/systemd/logind.conf`
+
+  <https://faq.i3wm.org/question/5629/how-to-prevent-sleep-on-laptop-lid-close/index.html>
+
+- external monitor
+
+  <https://faq.i3wm.org/question/5312/how-to-toggle-onoff-external-and-internal-monitors.1.html>
+
+## Issues faced
+
+- sound issue in ThinkPad E14 gen 2
+  - <https://askubuntu.com/questions/1243369/sound-card-not-detected-ubuntu-20-04-sof-audio-pci>
