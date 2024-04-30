@@ -1,6 +1,3 @@
-
-How to use these files for your fresh install please refer to this [reference](https://www.wangzerui.com/2017/03/06/using-git-to-manage-system-configuration-files/)
-
 ## software programs used
 
 - screenshot: maim
@@ -23,7 +20,7 @@ How to use these files for your fresh install please refer to this [reference](h
 - video editing : [kdenlive](https://kdenlive.org/en/)
 - i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
   - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
-  - fonts can be added with unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
+  - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
 - input method: [ibus](https://github.com/ibus/ibus)
 - Malayalam input method : [varnam project](https://varnamproject.github.io/#)
 - emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
@@ -43,14 +40,14 @@ How to use these files for your fresh install please refer to this [reference](h
 - man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
 - terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
 - terminal [kitty](https://sw.kovidgoyal.net/kitty/)
-  - make kitty available in all update alternatives `x-terminal-emulator`
+  - make kitty available in all update-alternatives `x-terminal-emulator`
     `sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /home/prinzpiuz/.local/bin/kitty 100`
   - setting theme in kitty
     `kitty +kitten themes`
-  - enable image viewing in terminal
+  - enable image viewing in the terminal
     `kitty +kitten icat image.jpeg`
     `kitten icat image.jpeg`
-- for notification deamon [dunst](https://github.com/dunst-project/dunst)
+- for notification-daemon [dunst](https://github.com/dunst-project/dunst)
 - screensaver is [Xscreensaver](https://packages.debian.org/bullseye/xscreensaver)
   - current screensaver [Gluqlo: Fliqlo for Linux](https://github.com/alexanderk23/gluqlo)
 - Antivirus [clamAV](https://www.clamav.net/)
