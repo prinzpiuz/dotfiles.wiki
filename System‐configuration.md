@@ -1,5 +1,6 @@
 ## software programs used
 
+- Dotfiles: [chezmoi](https://github.com/twpayne/chezmoi)
 - screenshot: maim
 - autorandr and xrander for display management
 - tlp for power management
