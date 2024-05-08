@@ -82,6 +82,35 @@
 
   <https://faq.i3wm.org/question/5312/how-to-toggle-onoff-external-and-internal-monitors.1.html>
 
+- startup scripts
+
+  start up scripts are managed by `rc.locacl` executable in `/etc/rc.local`
+  - create rc.local file
+    `nano /etc/rc.local`
+    sample script:
+
+    ```shell
+    #!/bin/sh -e
+    
+    # input auto start script here
+    echo date -R >> /var/log/sys-start.log
+
+    # to run as normal user
+    su $USER -c `<path to script>`
+
+    exit 0
+    
+    ```
+
+  - make it executable
+    `chmod +x /etc/rc.local`
+
+  - enable script at startup
+    `systemctl enable rc-local`
+
+  - start rc.local service
+    `systemctl start rc-local.service`
+
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
