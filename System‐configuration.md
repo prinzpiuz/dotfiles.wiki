@@ -67,6 +67,7 @@
 - To set USB microphone as default one
 
   - set `set-default-source` in `/etc/pulse/default.pa`
+  - Noise Suppressor used is [NoiseTorch](https://github.com/noisetorch/NoiseTorch)
 
 - sources can be listed with this command
 
@@ -84,7 +85,7 @@
 
 - startup scripts
 
-  start up scripts are managed by `rc.locacl` executable in `/etc/rc.local`
+  start up scripts are managed by `rc.local` executable in `/etc/rc.local`
   - create rc.local file
     `nano /etc/rc.local`
     sample script:
