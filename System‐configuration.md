@@ -8,6 +8,7 @@
 - shell: zsh
   - wrapper: ohmyzsh
   Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
+  - font: [powerline fonts](https://github.com/powerline/fonts)
 - font used in vs code is fir code
   - <https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions>
   - [font awesome 6](https://fontawesome.com/download)
