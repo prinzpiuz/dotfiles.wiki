@@ -1,6 +1,7 @@
 ## software programs used
 
 - Dotfiles: [chezmoi](https://github.com/twpayne/chezmoi)
+- Notes: [Obsidian](https://obsidian.md/)
 - screenshot: maim
 - autorandr and xrander for display management
 - tlp for power management
@@ -56,7 +57,10 @@
   - [Documentation](https://docs.clamav.net/)
   - [Archwiki](https://wiki.archlinux.org/title/ClamAV)
 - Disk Health, Checking [S.M.R.T](https://wiki.archlinux.org/title/S.M.A.R.T.)
-  
+- Finance Management
+  - [Ledger-CLI](https://ledger-cli.org/)
+  - [H-Ledger](https://hledger.org/)
+
 ## How To Set up
 
 - <https://askubuntu.com/questions/148932/how-can-i-get-a-list-of-all-repositories-and-ppas-from-the-command-line-into-an>
