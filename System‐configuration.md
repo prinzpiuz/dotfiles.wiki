@@ -60,6 +60,7 @@
 - Finance Management
   - [Ledger-CLI](https://ledger-cli.org/)
   - [H-Ledger](https://hledger.org/)
+  - Dashboard: [paisa](https://paisa.fyi/)
 
 ## How To Set up
 
