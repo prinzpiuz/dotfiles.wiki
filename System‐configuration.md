@@ -71,6 +71,7 @@
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
 - Bluetooth Battery:
 	- packages [bluez]()
+	- 
 
 ## How To Set up
 
