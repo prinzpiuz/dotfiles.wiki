@@ -72,7 +72,7 @@
 - Bluetooth Battery:
 	- packages:
 		- [bluez]()
-	- 
+	-
 
 ## How To Set up
 
