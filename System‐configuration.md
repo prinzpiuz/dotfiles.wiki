@@ -69,7 +69,7 @@
 - file changes monitoring:
 	- inotify
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
-- Bluetooth B
+- Bluetooth Battery
 
 ## How To Set up
 
