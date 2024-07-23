@@ -129,7 +129,7 @@
 
 - **This wiki automatically pushed to wiki of [dotfiles](https://github.com/prinzpiuz/dotfiles)**
 	- script used is [wiki_auto_push.sh](https://github.com/prinzpiuz/System-Scripts/blob/main/wiki_auto_push.sh)
-	- And running on
+	- And running on `rc`
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
