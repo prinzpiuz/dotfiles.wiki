@@ -140,7 +140,7 @@
 
 - **Bluetooth Headset Battery Level**
 	- package using is [Bluetooth_Headset_Battery_Level](https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level)
-	- there was an installation erro
+	- there was an installation error 
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
