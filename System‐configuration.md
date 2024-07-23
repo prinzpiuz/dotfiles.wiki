@@ -132,7 +132,7 @@
 	- script used is [wiki_auto_push.sh](https://github.com/prinzpiuz/System-Scripts/blob/main/wiki_auto_push.sh)
 	- And running on `rc.local`
 
-- **Bluetooth Headset Battery L
+- **Bluetooth Headset Battery Level
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
