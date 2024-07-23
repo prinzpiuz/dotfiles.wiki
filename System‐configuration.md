@@ -72,7 +72,7 @@
 - Bluetooth Battery:
 	- packages:
 		- [bluez]()
-		- py
+		- pybluez
 	-
 
 ## How To Set up
