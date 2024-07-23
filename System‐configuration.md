@@ -133,7 +133,7 @@
 	- And running on `rc.local`
 
 - **Bluetooth Headset Battery Level**
-	- ``
+	- 
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
