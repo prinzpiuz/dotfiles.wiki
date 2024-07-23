@@ -141,7 +141,7 @@
 - **Bluetooth Headset Battery Level**
 	- package using is [Bluetooth_Headset_Battery_Level](https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level)
 	- there was an installation error before for pybluez
-		- which can be res
+		- which can be resolved bny
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
