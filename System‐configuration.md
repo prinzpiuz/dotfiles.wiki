@@ -125,8 +125,6 @@
   - start rc.local service
     `systemctl start rc-local.service`
 
-
-
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
