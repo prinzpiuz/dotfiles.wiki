@@ -128,7 +128,7 @@
 	
 
 - **This wiki automatically pushed to wiki of [dotfiles](https://github.com/prinzpiuz/dotfiles)**
-	- script used is her
+	- script used is here
 	
 ## Issues faced
 
