@@ -127,7 +127,7 @@
     
 	
 
-- **This wiki automatically pushed to wiki of [dotfiles]()**
+- **This wiki automatically pushed to wiki of [dotfiles](https://github.com/prinzpiuz/dotfiles)**
 	- 
 
 ## Issues faced
