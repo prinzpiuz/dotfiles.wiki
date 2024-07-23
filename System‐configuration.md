@@ -61,6 +61,16 @@
   - [Ledger-CLI](https://ledger-cli.org/)
   - [H-Ledger](https://hledger.org/)
   - Dashboard: [paisa](https://paisa.fyi/)
+- Version Control
+	- git
+	- [git extras](https://github.com/tj/git-extras)
+- extra package managers
+	- [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux)
+- file changes monitoring:
+	- inotify
+	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
+checking again 
+please work please
 
 ## How To Set up
 
