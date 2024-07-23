@@ -125,7 +125,7 @@
   - start rc.local service
     `systemctl start rc-local.service`
 
-- How to 
+- How to setup
 
 ## Issues faced
 
