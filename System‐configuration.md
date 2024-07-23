@@ -69,6 +69,7 @@
 - file changes monitoring:
 	- inotify
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
+	- 
 
 ## How To Set up
 
