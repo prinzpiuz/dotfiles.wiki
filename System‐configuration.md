@@ -129,7 +129,7 @@
 
 - **This wiki automatically pushed to wiki of [dotfiles](https://github.com/prinzpiuz/dotfiles)**
 	- 
-
+	
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
