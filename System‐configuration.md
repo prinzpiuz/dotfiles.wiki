@@ -73,7 +73,7 @@
 	- packages:
 		- [bluez]()
 		- [pybluez]()
-	-
+	
 
 ## How To Set up
 
