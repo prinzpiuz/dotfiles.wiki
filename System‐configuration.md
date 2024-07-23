@@ -69,7 +69,7 @@
 - file changes monitoring:
 	- inotify
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
-- Blu
+- Bluetooth B
 
 ## How To Set up
 
