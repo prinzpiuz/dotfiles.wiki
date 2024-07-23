@@ -70,7 +70,7 @@
 	- inotify
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
 - Bluetooth Battery:
-	- https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level
+	- [(https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level)
 	- Dependant packages:
 		- [bluez]()
 		- [pybluez]()
