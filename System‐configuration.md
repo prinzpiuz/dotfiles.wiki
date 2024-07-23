@@ -77,26 +77,26 @@
 
 - <https://superuser.com/questions/434939/match-a-line-until-a-but-without-the-when-parsing-a-file-with-a-regex>
 
-- To set USB microphone as default one
+- **To set USB microphone as default one**
 
   - set `set-default-source` in `/etc/pulse/default.pa`
   - Noise Suppressor used is [NoiseTorch](https://github.com/noisetorch/NoiseTorch)
 
-- sources can be listed with this command
+- **sources can be listed with this command**
 
   - `pacmd list-sources | grep -e device.string -e 'name:'`
 
-- Lid closing
+- **Lid closing**
 
   - `cat /etc/systemd/logind.conf`
 
   <https://faq.i3wm.org/question/5629/how-to-prevent-sleep-on-laptop-lid-close/index.html>
 
-- external monitor
+- **external monitor**
 
   <https://faq.i3wm.org/question/5312/how-to-toggle-onoff-external-and-internal-monitors.1.html>
 
-- startup scripts
+- **startup scripts**
 
   start up scripts are managed by `rc.local` executable in `/etc/rc.local`
   - create rc.local file
@@ -124,8 +124,11 @@
 
   - start rc.local service
     `systemctl start rc-local.service`
+    
+	
 
-- wiki auto pushing
+- **This wiki automatically pushed to wiki of dotfiles**
+	- 
 
 ## Issues faced
 
