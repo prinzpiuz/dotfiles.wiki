@@ -74,7 +74,7 @@
 	- Dependant packages:
 		- [bluez](https://www.bluez.org/)
 		- pybluez
-		see set-up sec
+		see set-up section belo
 
 ## How To Set up
 
