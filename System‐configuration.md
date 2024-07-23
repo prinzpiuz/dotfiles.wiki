@@ -125,7 +125,7 @@
   - start rc.local service
     `systemctl start rc-local.service`
 
-- wiki aut
+- wiki auto pushing
 
 ## Issues faced
 
