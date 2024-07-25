@@ -75,7 +75,7 @@
 		- [bluez](https://www.bluez.org/)
 		- pybluez
 		see set-up section below also
-	 - [Headset Inputs]()
+	 - [Headset Inputs](https://wiki.archlinux.org/title/MPRIS#Bluetooth)
 
 ## How To Set up
 
