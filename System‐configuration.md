@@ -75,7 +75,7 @@
 		- [bluez](https://www.bluez.org/)
 		- pybluez
 		see set-up section below also
-	 - Headset Inputs
+	 - [Headset Inputs]()
 
 ## How To Set up
 
