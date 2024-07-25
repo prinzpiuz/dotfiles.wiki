@@ -75,7 +75,7 @@
 		- [bluez](https://www.bluez.org/)
 		- pybluez
 		see set-up section below also
-	 - Heads
+	 - Headset 
 
 ## How To Set up
 
