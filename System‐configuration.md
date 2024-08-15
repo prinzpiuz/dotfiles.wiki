@@ -149,4 +149,4 @@
   - <https://askubuntu.com/questions/1243369/sound-card-not-detected-ubuntu-20-04-sof-audio-pci>
 
 
-# M
+# Media Server
