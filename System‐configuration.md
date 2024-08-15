@@ -1,5 +1,5 @@
 # Workstation
-## Appli
+## Applications
 - Dotfiles: [chezmoi](https://github.com/twpayne/chezmoi)
 - Notes: [Obsidian](https://obsidian.md/)
 - screenshot: maim
