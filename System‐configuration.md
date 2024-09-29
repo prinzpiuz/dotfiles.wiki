@@ -78,7 +78,7 @@
 	 - [Headset Inputs](https://wiki.archlinux.org/title/MPRIS#Bluetooth)
  - VPN:
 	 - Mullvpn
-	 - 
+	 - Tailscale
 
 ## How To Set up
 
