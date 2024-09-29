@@ -76,7 +76,8 @@
 		- pybluez
 		see set-up section below also
 	 - [Headset Inputs](https://wiki.archlinux.org/title/MPRIS#Bluetooth)
- - VPN
+ - VPN:
+   
 
 ## How To Set up
 
