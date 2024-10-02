@@ -79,7 +79,8 @@
  - VPN:
 	 - Mullvpn
 	 - Tailscale
- - Password Manage
+ - Password Manager
+   
 
 ## How To Set up
 
