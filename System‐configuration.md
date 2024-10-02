@@ -83,7 +83,7 @@
    - [BitWarden]( https://bitwarden.com/)
    - [BitWardenCLI](https://bitwarden.com/help/cli/#quick-start)
 	   - `npm install -g @bitwarden/cli`
-	   - go install github.com/omegion/ssh-manager@latest
+	   - `go install github.com/omegion/ssh-manager@latest
 
 ## How To Set up
 
