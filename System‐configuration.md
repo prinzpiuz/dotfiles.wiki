@@ -79,7 +79,7 @@
  - VPN:
 	 - Mullvpn
 	 - Tailscale
- - Passw
+ - Password Manage
 
 ## How To Set up
 
