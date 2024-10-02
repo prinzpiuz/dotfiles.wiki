@@ -82,7 +82,7 @@
  - Password Manager
    - Bitwarden
    - https://bitwarden.com/
-   - [Bit](https://bitwarden.com/help/cli/#quick-start)
+   - [BitWardenCl](https://bitwarden.com/help/cli/#quick-start)
 
 ## How To Set up
 
