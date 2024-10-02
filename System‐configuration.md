@@ -81,6 +81,7 @@
 	 - Tailscale
  - Password Manager
    - Bitwarden
+   - https://bitwarden.com/
    - https://bitwarden.com/help/cli/#quick-start
 
 ## How To Set up
