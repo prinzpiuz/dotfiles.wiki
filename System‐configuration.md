@@ -82,7 +82,7 @@
  - Password Manager
    - [BitWarden]( https://bitwarden.com/)
    - [BitWardenCLI](https://bitwarden.com/help/cli/#quick-start)
-	   - 
+	   - `npm install -g @bitwarden/cli`
 
 ## How To Set up
 
