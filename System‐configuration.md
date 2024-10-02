@@ -80,7 +80,7 @@
 	 - Mullvpn
 	 - Tailscale
  - Password Manager
-   - Bi
+   - Bitwarden
 
 ## How To Set up
 
