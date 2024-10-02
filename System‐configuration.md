@@ -80,7 +80,7 @@
 	 - Mullvpn
 	 - Tailscale
  - Password Manager
-   - Bitwarden
+   - BitWarden
    - https://bitwarden.com/
    - [BitWardenCLI](https://bitwarden.com/help/cli/#quick-start)
 
