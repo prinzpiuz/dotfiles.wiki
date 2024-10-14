@@ -156,4 +156,4 @@
 - sound issue in ThinkPad E14 gen 2
   - <https://askubuntu.com/questions/1243369/sound-card-not-detected-ubuntu-20-04-sof-audio-pci>
 
-[[/tm]]
+[[/tmp]]
