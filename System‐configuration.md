@@ -158,15 +158,3 @@
 
 
 # Media Server
-
-
-set-default-source alsa_input.usb-USB_Microphone_Maono_Fairy_2020_11_21-00.analog-stereo
-set-default-sink bluez_sink.E4_41_22_B5_CA_12.a2dp_sink.monitor
-load-module module-switch-on-connect
-
-#!/bin/sh -e
-
-su prinzpiuz -c '/home/prinzpiuz/bin/startup_run.sh'
-su prinzpiuz -c '/home/prinzpiuz/bin/wiki_auto_push.sh'
-
-exit 0
