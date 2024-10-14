@@ -21,7 +21,7 @@
   - <https://unix.stackexchange.com/questions/150853/how-to-set-gtk-icon-theme-in-i3>
 - window manager: i3
 - Display manager: Light Dm
-	- with 
+	- with Slick
 - video editing : [kdenlive](https://kdenlive.org/en/)
 - i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
   - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
