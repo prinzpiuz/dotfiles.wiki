@@ -2,7 +2,7 @@
 ## Applications
 - Dotfiles: [chezmoi](https://github.com/twpayne/chezmoi)
 - Notes: [Obsidian](https://obsidian.md/)
-- screenshot: maim
+- Screenshot: maim
 - autorandr and xrander for display management
 - Power Management: TLP
 - Music: Spotify
