@@ -69,7 +69,7 @@
 	- [git extras](https://github.com/tj/git-extras)
 - extra package managers
 	- [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux)
-- file changes monitoring:
+- File changes monitoring:
 	- inotify
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
 - Bluetooth Battery:
