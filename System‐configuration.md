@@ -27,7 +27,7 @@
 - i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
   - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
   - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
-- input method: [ibus](https://github.com/ibus/ibus)
+- Input method: [ibus](https://github.com/ibus/ibus)
 - Malayalam input method : [varnam project](https://varnamproject.github.io/#)
 - Emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
   - also need
