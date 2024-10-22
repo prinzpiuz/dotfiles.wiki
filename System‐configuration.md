@@ -88,7 +88,7 @@
 	   - `npm install -g @bitwarden/cli`
 	   - `go install github.com/omegion/ssh-manager@latest
 		   - `bw-ssh-manager get --name personal_ssh --read-only --pretty --provider bw`
- 
+
 ## How To Set up
 
 - <https://askubuntu.com/questions/148932/how-can-i-get-a-list-of-all-repositories-and-ppas-from-the-command-line-into-an>
