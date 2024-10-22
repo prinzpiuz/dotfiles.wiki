@@ -40,8 +40,8 @@
   - `sudo apt install papirus-icon-theme`
   - clipboard can be managed in rofi [green clip](https://github.com/erebe/greenclip), save this in the /usr/bin
   - themes can be found here <https://github.com/lr-tech/rofi-themes-collection>
-- speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
-- lipboard utility: copyq
+- Speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
+- Clipboard utility: copyq
 - File search [fzf](https://github.com/junegunn/fzf)
 - Man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
 - Terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
