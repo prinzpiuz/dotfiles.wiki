@@ -29,7 +29,7 @@
   - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
 - input method: [ibus](https://github.com/ibus/ibus)
 - Malayalam input method : [varnam project](https://varnamproject.github.io/#)
-- emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
+- Emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
   - also need
     `sudo apt install python-levenshtein`  
     `sudo apt install fonts-noto-color-emoji`
