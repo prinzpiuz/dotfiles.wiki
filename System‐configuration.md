@@ -15,7 +15,7 @@
   - Also currently using [JetBrains Mono](https://packages.debian.org/bookworm/fonts-jetbrains-mono) everywhere
   - [font awesome 6](https://fontawesome.com/download)
     - move fonts to `~/.fonts` or `/usr/local/share/fonts/.` for installation and run `fc-cache -fv` to refresh font cache
-- theme used in gtk
+- Theme used in gtk
   - <https://github.com/lassekongo83/adw-gtk3>
   - `sudo apt install arc-theme`
     - <https://github.com/horst3180/arc-theme>
