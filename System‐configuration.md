@@ -67,7 +67,7 @@
 - Version Control
 	- git
 	- [git extras](https://github.com/tj/git-extras)
-- extra package managers
+- Extra package managers
 	- [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux)
 - File changes monitoring:
 	- inotify
