@@ -90,7 +90,7 @@
 		   - `bw-ssh-manager get --name personal_ssh --read-only --pretty --provider bw`
 - System Backup
 	- [Restic](https://github.com/restic/restic)
-	- [Restic]
+	- [ResticProfile]
 ## How To Set up
 
 - <https://askubuntu.com/questions/148932/how-can-i-get-a-list-of-all-repositories-and-ppas-from-the-command-line-into-an>
