@@ -23,7 +23,7 @@
 - Display manager: Light Dm
 	- with [Slick-Greeter](https://github.com/linuxmint/slick-greeter)
 - video editing : [kdenlive](https://kdenlive.org/en/)
-- - window manager: i3
+
 - i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
   - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
   - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
