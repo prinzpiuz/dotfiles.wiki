@@ -28,11 +28,11 @@
   - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
   - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
 - Input method: [ibus](https://github.com/ibus/ibus)
-- Malayalam input method : [varnam project](https://varnamproject.github.io/#)
-- Emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
-  - also need
-    `sudo apt install python-levenshtein`  
-    `sudo apt install fonts-noto-color-emoji`
+	- Malayalam input method : [varnam project](https://varnamproject.github.io/#)
+	- Emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
+	  - also need
+	    `sudo apt install python-levenshtein`  
+	    `sudo apt install fonts-noto-color-emoji`
 - Phone connectivity: KDE connect
   - `sudo apt install kdeconnect fam qt5-qmltooling-plugins voikko-fi phonon4qt5-backend-gstreamer hspell`
 - Wallpaper Manager: feh
