@@ -44,8 +44,8 @@
 - clipboard utility: copyq
 - file search [fzf](https://github.com/junegunn/fzf)
 - man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
-- terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
-- terminal [kitty](https://sw.kovidgoyal.net/kitty/)
+- erminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
+- Terminal [kitty](https://sw.kovidgoyal.net/kitty/)
   - make kitty available in all update-alternatives `x-terminal-emulator`
     `sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /home/prinzpiuz/.local/bin/kitty 100`
   - setting theme in kitty
