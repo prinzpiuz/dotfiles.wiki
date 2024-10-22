@@ -35,7 +35,7 @@
     `sudo apt install fonts-noto-color-emoji`
 - phone connectivity: KDE connect
   - `sudo apt install kdeconnect fam qt5-qmltooling-plugins voikko-fi phonon4qt5-backend-gstreamer hspell`
-- Wallpaper: feh
+- Wallpaper Manager: feh
 - Menu: [Rofi](https://github.com/davatorium/rofi)
   - `sudo apt install papirus-icon-theme`
   - clipboard can be managed in rofi [green clip](https://github.com/erebe/greenclip), save this in the /usr/bin
