@@ -42,8 +42,8 @@
   - themes can be found here <https://github.com/lr-tech/rofi-themes-collection>
 - speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
 - clipboard utility: copyq
-- file search [fzf](https://github.com/junegunn/fzf)
-- an pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
+- File search [fzf](https://github.com/junegunn/fzf)
+- Man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
 - Terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
 - Terminal [kitty](https://sw.kovidgoyal.net/kitty/)
   - make kitty available in all update-alternatives `x-terminal-emulator`
