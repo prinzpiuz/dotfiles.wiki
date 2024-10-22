@@ -4,7 +4,7 @@
 - Notes: [Obsidian](https://obsidian.md/)
 - screenshot: maim
 - autorandr and xrander for display management
-- power management
+- Power management
 - Music: Spotify
 - Shell: zsh
   - wrapper: ohmyzsh
