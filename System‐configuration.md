@@ -33,7 +33,7 @@
   - also need
     `sudo apt install python-levenshtein`  
     `sudo apt install fonts-noto-color-emoji`
--phone connectivity: KDE connect
+- Phone connectivity: KDE connect
   - `sudo apt install kdeconnect fam qt5-qmltooling-plugins voikko-fi phonon4qt5-backend-gstreamer hspell`
 - Wallpaper Manager: feh
 - Menu: [Rofi](https://github.com/davatorium/rofi)
