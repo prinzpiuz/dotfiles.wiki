@@ -20,7 +20,6 @@
   - `sudo apt install arc-theme`
     - <https://github.com/horst3180/arc-theme>
   - <https://unix.stackexchange.com/questions/150853/how-to-set-gtk-icon-theme-in-i3>
-- window manager: i3
 - Display manager: Light Dm
 	- with [Slick-Greeter](https://github.com/linuxmint/slick-greeter)
 - video editing : [kdenlive](https://kdenlive.org/en/)
