@@ -3,7 +3,7 @@
 - Dotfiles: [chezmoi](https://github.com/twpayne/chezmoi)
 - Notes: [Obsidian](https://obsidian.md/)
 - Screenshot: maim
-- Display management
+- Display Management
 - Power Management: TLP
 - Music: Spotify
 - Shell: zsh
