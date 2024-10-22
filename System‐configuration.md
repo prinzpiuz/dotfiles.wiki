@@ -54,7 +54,7 @@
     `kitty +kitten icat image.jpeg`
     `kitten icat image.jpeg`
 - for notification-daemon [dunst](https://github.com/dunst-project/dunst)
-- Screensaver manager [Xscreensaver](https://packages.debian.org/bullseye/xscreensaver)
+- Screensaver manager: [Xscreensaver](https://packages.debian.org/bullseye/xscreensaver)
   - current screensaver [Gluqlo: Fliqlo for Linux](https://github.com/alexanderk23/gluqlo)
 - Antivirus [clamAV](https://www.clamav.net/)
   - [Documentation](https://docs.clamav.net/)
