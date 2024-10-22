@@ -4,8 +4,8 @@
 - Notes: [Obsidian](https://obsidian.md/)
 - screenshot: maim
 - autorandr and xrander for display management
-- tlp for power management
-- usic: Spotify
+- lp for power management
+- Music: Spotify
 - Shell: zsh
   - wrapper: ohmyzsh
   Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
