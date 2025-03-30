@@ -11,7 +11,6 @@
 		- wrapper: [oh my fish](https://github.com/oh-my-fish/oh-my-fish)
 		- fisher ````bash
 curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
-- 
   ~~Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`~~
   - font: [powerline fonts](https://github.com/powerline/fonts)
 - font used in vs code is fir code
