@@ -9,7 +9,7 @@
 - Shell: ~~zsh~~
 	- moved to fish
 		- wrapper: [oh my fish](https://github.com/oh-my-fish/oh-my-fish)
-		- [fisher]()
+		- [fisher](https://github.com/jorgebucaran/fisher)
 		- 
   Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
   - font: [powerline fonts](https://github.com/powerline/fonts)
