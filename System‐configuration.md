@@ -8,7 +8,7 @@
 - Music: Spotify
 - Shell: ~~zsh~~
 	- moved to fish
-		- oh my fis
+		- oh my fish
   - wrapper: ohmyzsh
   Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
   - font: [powerline fonts](https://github.com/powerline/fonts)
