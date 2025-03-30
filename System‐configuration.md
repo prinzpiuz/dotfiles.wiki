@@ -5,7 +5,6 @@
 - Screenshot: maim
 - Display Management: autorandr and xrander
 - Power Management: TLP
-- Music:  Spotify
 - Browser:  FireFox
 - Shell: ~~zsh~~ Became slow
 	- moved to fish
@@ -17,7 +16,6 @@
 			* meaningful-ooo/sponge
 			* franciscolourenco/done
 			* ilancosman/tide@v6
-  ~~Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`~~
   - font: [powerline fonts](https://github.com/powerline/fonts)
 - font used in vs code is fir code
   - <https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions>
