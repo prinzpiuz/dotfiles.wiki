@@ -7,6 +7,7 @@
 - Power Management: TLP
 - Music: Spotify
 - Shell: ~~zsh~~
+	- 
   - wrapper: ohmyzsh
   Note: To use work-related shell variables create extra rc file called `.extraZshRc` in the same folder and source it in `.zshrc`
   - font: [powerline fonts](https://github.com/powerline/fonts)
