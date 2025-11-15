@@ -97,6 +97,8 @@
 	   - `npm install -g @bitwarden/cli`
 	   - `go install github.com/omegion/ssh-manager@latest
 		   - `bw-ssh-manager get --name personal_ssh --read-only --pretty --provider bw`
+- Python
+	- UV, https://docs.astral.sh/uv/
 - System Backup
 	- [Restic](https://github.com/restic/restic)
 	- [ResticProfile](https://creativeprojects.github.io/resticprofile/)
