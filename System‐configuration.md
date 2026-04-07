@@ -97,6 +97,8 @@
 	   - `npm install -g @bitwarden/cli`
 	   - `go install github.com/omegion/ssh-manager@latest
 		   - `bw-ssh-manager get --name personal_ssh --read-only --pretty --provider bw`
+- Better Cat
+	- bat https://github.com/sharkdp/bat
 - Python
 	- UV, https://docs.astral.sh/uv/
 - System Backup
