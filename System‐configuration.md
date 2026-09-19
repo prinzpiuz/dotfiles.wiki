@@ -101,6 +101,8 @@
 	- bat https://github.com/sharkdp/bat
 - Python
 	- UV, https://docs.astral.sh/uv/
+- System Lock
+	- https://github.com/betterlockscreen/betterlockscreen
 - System Backup
 	- [Restic](https://github.com/restic/restic)
 	- [ResticProfile](https://creativeprojects.github.io/resticprofile/)
