@@ -6,7 +6,7 @@
 - Display Management: autorandr and xrander
 - Power Management: TLP
 - Browser:  FireFox
-- Shell: ~~zsh~~ Became slow
+- Shell: Fish ~~zsh~~ Became slow
 	- moved to fish
 		- wrapper: [oh my fish](https://github.com/oh-my-fish/oh-my-fish)
 		- [fisher](https://github.com/jorgebucaran/fisher)
