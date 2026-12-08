@@ -1,10 +1,15 @@
 # Workstation
+
+Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~/hm`; configs come from chezmoi branch `linux/debian13`.
+
 ## Applications
 - Dotfiles: [chezmoi](https://github.com/twpayne/chezmoi)
 - Notes: [Obsidian](https://obsidian.md/)
-- Screenshot: maim
-- Display Management: autorandr and xrander
+- Screenshot: grim + slurp (`$mod+Shift+p`, saved to `/tmp/ScreenShots`)
+- Display Management: kanshi profiles (`~/.config/kanshi/config`); wdisplays for manual layouts (`$mod+o`)
 - Power Management: TLP
+- Audio: PipeWire + WirePlumber; `pipewire-pulse` serves apps that only speak PulseAudio
+  - output / input switch menus: `$mod+a` / `$mod+z` (`~/bin/audio-*-menu.sh`)
 - Browser:  FireFox
 - Shell: Fish ~~zsh~~ Became slow
 	- moved to fish
@@ -22,17 +27,17 @@
   - <https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions>
   - Also currently using [JetBrains Mono](https://packages.debian.org/bookworm/fonts-jetbrains-mono) everywhere
   - [font awesome 6](https://fontawesome.com/download)
+    - installed by `make font-awesome-6` in hm (Debian's `fonts-font-awesome` is really 4.7)
     - move fonts to `~/.fonts` or `/usr/local/share/fonts/.` for installation and run `fc-cache -fv` to refresh font cache
 - Theme used in gtk
   - <https://github.com/lassekongo83/adw-gtk3>
   - `sudo apt install arc-theme`
     - <https://github.com/horst3180/arc-theme>
   - <https://unix.stackexchange.com/questions/150853/how-to-set-gtk-icon-theme-in-i3>
-- Display manager: Light Dm
-	- with [Slick-Greeter](https://github.com/linuxmint/slick-greeter)
+- Display manager: greetd with tuigreet (`make greetd-setup` in hm)
 - video editing : [kdenlive](https://kdenlive.org/en/)
-- window manager: i3
-	- i3-status-bar : [i3-status-rust](https://github.com/greshake/i3status-rust)
+- window manager: sway
+	- status bar (swaybar): [i3-status-rust](https://github.com/greshake/i3status-rust)
 	  - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
 	  - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
 - Input method: [ibus](https://github.com/ibus/ibus)
@@ -43,27 +48,24 @@
 	    `sudo apt install fonts-noto-color-emoji`
 - Phone connectivity: KDE connect
   - `sudo apt install kdeconnect fam qt5-qmltooling-plugins voikko-fi phonon4qt5-backend-gstreamer hspell`
-- Wallpaper Manager: feh
-- Menu: [Rofi](https://github.com/davatorium/rofi)
+- Wallpaper: swaybg (`output * bg` in the sway config)
+- Menu: fuzzel, with Papirus icons
   - `sudo apt install papirus-icon-theme`
-  - clipboard can be managed in rofi [green clip](https://github.com/erebe/greenclip), save this in the /usr/bin
-  - themes can be found here <https://github.com/lr-tech/rofi-themes-collection>
 - Speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
 - Clipboard utility: copyq
 - File search [fzf](https://github.com/junegunn/fzf)
 - Man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
 - Terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
 - Terminal [kitty](https://sw.kovidgoyal.net/kitty/)
-  - make kitty available in all update-alternatives `x-terminal-emulator`
-    `sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /home/prinzpiuz/.local/bin/kitty 100`
+  - make kitty available in all update-alternatives `x-terminal-emulator` (`make kitty` in hm does this)
+    `sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /home/prinzpiuz/.local/kitty.app/bin/kitty 100`
   - setting theme in kitty
     `kitty +kitten themes`
   - enable image viewing in the terminal
     `kitty +kitten icat image.jpeg`
     `kitten icat image.jpeg`
 - Notification-daemon [dunst](https://github.com/dunst-project/dunst)
-- Screensaver manager: [Xscreensaver](https://packages.debian.org/bullseye/xscreensaver)
-  - current screensaver [Gluqlo: Fliqlo for Linux](https://github.com/alexanderk23/gluqlo)
+- Idle and lock: swayidle + swaylock (lock after 5 min idle, screen off after 10, lock before sleep; manual lock `$mod+9`)
 - Antivirus [clamAV](https://www.clamav.net/)
   - [Documentation](https://docs.clamav.net/)
   - [Archwiki](https://wiki.archlinux.org/title/ClamAV)
@@ -100,13 +102,9 @@
 	- bat https://github.com/sharkdp/bat
 - Python
 	- UV, https://docs.astral.sh/uv/
-- System Lock
-	- https://github.com/betterlockscreen/betterlockscreen
 - System Backup
 	- [Restic](https://github.com/restic/restic)
 	- [ResticProfile](https://creativeprojects.github.io/resticprofile/)
-- System Lock
-	- https://github.com/betterlockscreen/betterlockscreen
 ## How To Set up
 
 - <https://askubuntu.com/questions/148932/how-can-i-get-a-list-of-all-repositories-and-ppas-from-the-command-line-into-an>
@@ -117,12 +115,12 @@
 
 - **To set USB microphone as default one**
 
-  - set `set-default-source` in `/etc/pulse/default.pa`
+  - `wpctl set-default <id>`, or pick it in the `$mod+z` menu; WirePlumber remembers the choice
   - Noise Suppressor used is [NoiseTorch](https://github.com/noisetorch/NoiseTorch)
 
 - **sources can be listed with this command**
 
-  - `pacmd list-sources | grep -e device.string -e 'name:'`
+  - `wpctl status` (details: `wpctl inspect <id>`)
 
 - **Lid closing**
 
@@ -132,7 +130,7 @@
 
 - **external monitor**
 
-  <https://faq.i3wm.org/question/5312/how-to-toggle-onoff-external-and-internal-monitors.1.html>
+  kanshi switches profiles automatically; edit `~/.config/kanshi/config`, re-detect with `$mod+Shift+d`
 
 - **startup scripts**
 
