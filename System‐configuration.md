@@ -28,11 +28,9 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
   - Also currently using [JetBrains Mono](https://packages.debian.org/bookworm/fonts-jetbrains-mono) everywhere
   - [font awesome 6](https://fontawesome.com/download)
     - installed by `make font-awesome-6` in hm (into `~/.local/share/fonts`, then `fc-cache`)
-- Theme used in gtk
+- Theme used in gtk: adw-gtk3-dark, Papirus icons
   - <https://github.com/lassekongo83/adw-gtk3>
-  - `sudo apt install arc-theme`
-    - <https://github.com/horst3180/arc-theme>
-  - <https://unix.stackexchange.com/questions/150853/how-to-set-gtk-icon-theme-in-i3>
+  - native Wayland GTK apps read the theme from GSettings, so the sway config runs `gsettings set org.gnome.desktop.interface gtk-theme/icon-theme/color-scheme`; `~/.config/gtk-3.0/settings.ini` only covers XWayland apps
 - Display manager: greetd with tuigreet (`make greetd-setup` in hm)
 - video editing : [kdenlive](https://kdenlive.org/en/)
 - window manager: sway
@@ -64,6 +62,11 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
     `kitty +kitten icat image.jpeg`
     `kitten icat image.jpeg`
 - Notification-daemon [dunst](https://github.com/dunst-project/dunst)
+- Polkit agent (password prompt for admin actions): [soteria](https://github.com/imvaskel/soteria), GTK4 (`make soteria` in hm)
+  - Debian keeps the helper at `/usr/lib/polkit-1/polkit-agent-helper-1`, set as `helper_path` in `~/.config/soteria/config.toml`
+- Keyring (Secret Service for VS Code, Chrome, git, gh): gnome-keyring
+  - unlocked at login: `libpam-gnome-keyring` provides `pam_gnome_keyring.so`, which Debian's `/etc/pam.d/greetd` already calls
+  - keyring password must stay equal to the login password (change it with `passwd` so PAM updates both)
 - Idle and lock: swayidle + swaylock (lock after 5 min idle, screen off after 10, lock before sleep; manual lock `$mod+9`)
 - Antivirus [clamAV](https://www.clamav.net/)
   - [Documentation](https://docs.clamav.net/)
