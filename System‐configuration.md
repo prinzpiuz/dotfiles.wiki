@@ -27,8 +27,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
   - <https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions>
   - Also currently using [JetBrains Mono](https://packages.debian.org/bookworm/fonts-jetbrains-mono) everywhere
   - [font awesome 6](https://fontawesome.com/download)
-    - installed by `make font-awesome-6` in hm (Debian's `fonts-font-awesome` is really 4.7)
-    - move fonts to `~/.fonts` or `/usr/local/share/fonts/.` for installation and run `fc-cache -fv` to refresh font cache
+    - installed by `make font-awesome-6` in hm (into `~/.local/share/fonts`, then `fc-cache`)
 - Theme used in gtk
   - <https://github.com/lassekongo83/adw-gtk3>
   - `sudo apt install arc-theme`
@@ -46,13 +45,13 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	  - also need
 	    `sudo apt install python-levenshtein`  
 	    `sudo apt install fonts-noto-color-emoji`
-- Phone connectivity: KDE connect
-  - `sudo apt install kdeconnect fam qt5-qmltooling-plugins voikko-fi phonon4qt5-backend-gstreamer hspell`
 - Wallpaper: swaybg (`output * bg` in the sway config)
 - Menu: fuzzel, with Papirus icons
   - `sudo apt install papirus-icon-theme`
 - Speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
 - Clipboard utility: copyq
+- File manager: [yazi](https://github.com/sxyazi/yazi) (`make yazi` in hm)
+- Image viewer: [swayimg](https://github.com/artemsen/swayimg)
 - File search [fzf](https://github.com/junegunn/fzf)
 - Man pages [tldr](https://github.com/tldr-pages/tldr-python-client?ref=python-for-engineers)
 - Terminal profiles collection [gogh](https://github.com/Gogh-Co/Gogh)
