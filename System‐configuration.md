@@ -10,7 +10,9 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - Power Management: TLP
 - Audio: PipeWire + WirePlumber; `pipewire-pulse` serves apps that only speak PulseAudio
   - output / input switch menus: `$mod+a` / `$mod+z` (`~/bin/audio-*-menu.sh`)
-- Browser:  FireFox
+- Browsers
+  - Firefox (release, not ESR) from Mozilla's APT repo, pinned above Debian (`make firefox` in hm)
+  - Google Chrome from Google's APT repo (`make google-chrome` in hm)
 - Shell: Fish ~~zsh~~ Became slow
 	- moved to fish
 		- wrapper: [oh my fish](https://github.com/oh-my-fish/oh-my-fish)
@@ -92,12 +94,16 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		see set-up section below also
 	 - [Headset Inputs](https://wiki.archlinux.org/title/MPRIS#Bluetooth)
  - VPN:
-	 - Mullvpn
+	 - WireGuard through NetworkManager, for any provider's `.conf` (`wireguard-tools` in hm)
+		 - import: `nmcli connection import type wireguard file <name>.conf`
+		 - on/off: `nmcli connection up <name>` / `nmcli connection down <name>`, or nmtui
+		 - status: `sudo wg show`
+		 - no kill switch: traffic goes out unprotected if the tunnel drops
 	 - Tailscale
  - Password Manager
    - [BitWarden]( https://bitwarden.com/)
    - [BitWardenCLI](https://bitwarden.com/help/cli/#quick-start)
-	   - `npm install -g @bitwarden/cli`
+	   - standalone `bw` binary in `~/.local/bin` (`make bitwarden-cli` in hm; version and SHA-256 pinned)
 	   - `go install github.com/omegion/ssh-manager@latest
 		   - `bw-ssh-manager get --name personal_ssh --read-only --pretty --provider bw`
 - Better Cat
