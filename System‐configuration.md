@@ -92,12 +92,10 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - File changes monitoring:
 	- inotify
 	- [inotify-tools](https://github.com/inotify-tools/inotify-tools)
-- Bluetooth Battery:
-	- [Bluetooth_Headset_Battery_Level](https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level)
-	- Dependant packages:
-		- [bluez](https://www.bluez.org/)
-		- pybluez
-		see set-up section below also
+- Bluetooth:
+	- [bluez](https://www.bluez.org/)
+	- [bluetui](https://github.com/pythops/bluetui) (terminal manager)
+	- headset battery level from BlueZ, shown by the i3status-rs `bluetooth` block; see set-up section below
 	 - [Headset Inputs](https://wiki.archlinux.org/title/MPRIS#Bluetooth)
  - VPN:
 	 - WireGuard through NetworkManager, for any provider's `.conf` (`wireguard-tools` in hm)
@@ -208,10 +206,29 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- GRUB stretches the 1920x1080 image to the screen; if the menu looks blurry, add `GRUB_GFXMODE=1366x768` to the same `.cfg` and run `sudo update-grub`
 	- undo: `sudo rm /etc/default/grub.d/background.cfg && sudo update-grub`
 
-- **Bluetooth Headset Battery Level**
-	- package using is [Bluetooth_Headset_Battery_Level](https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level)
-	- there was an installation error before for pybluez
-		- which can be resolved by [this](https://github.com/pybluez/pybluez/issues/431#issuecomment-2167508291)
+- **Touchpad** (sway config, `input type:touchpad`, so no device name is needed on a new laptop)
+
+    ```
+    input type:touchpad {
+        tap enabled
+        tap_button_map lrm
+        drag enabled
+        dwt enabled
+    }
+    ```
+
+	- tap with 1 finger = left click, 2 = right click, 3 = middle click (paste)
+	- double-tap = double click (selects a word); triple-tap selects a line in most apps
+	- tap, touch again and move = drag (selects text, moves windows)
+	- `dwt`: the touchpad ignores touches while typing
+	- check: `swaymsg -t get_inputs` shows `tap: enabled` for the touchpad
+	- other options (not set): `natural_scroll`, `click_method clickfinger`, `drag_lock`, `pointer_accel`; see `man 5 sway-input`
+
+- **Bluetooth headset and battery level**
+	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
+	- the i3status-rs `bluetooth` block shows the battery level that BlueZ reports (`$percentage`); right-click the block to connect or disconnect
+	- check: `bluetoothctl info <MAC>` shows a `Battery Percentage` line. If it does not, BlueZ's experimental features may be needed.
+	- the headset MAC is in chezmoi `.chezmoidata.toml` (`headphones_mac`); the i3status-rs config and the fish `bt` abbr are templates that read it
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
@@ -237,6 +254,7 @@ Decisions taken while moving from Debian 11 + i3 + PulseAudio to Debian 13 + swa
 | libxcb-\*-dev, libxkbcommon-x11-dev, libpam0g-dev, libev-dev, libsdl\*-dev | only built i3lock-color and gluqlo | none |
 | PulseAudio, pulseaudio-module-bluetooth, pavucontrol | replaced by PipeWire | pipewire-audio, WirePlumber, `~/bin/audio-*-menu.sh` (`$mod+a` / `$mod+z`) |
 | NoiseTorch | built for PulseAudio; last release June 2022 | Easy Effects (RNNoise noise reduction) |
+| Bluetooth_Headset_Battery_Level (pybluez) | pybluez is unmaintained and needed a workaround to install | BlueZ battery level in the i3status-rs `bluetooth` block |
 | KDE Connect | not needed | none |
 | fam, qt5-qmltooling-plugins, phonon4qt5-backend-gstreamer, voikko-fi, hspell | old KDE Connect extras; fam is not in Debian 13 and broke `make desktop-apps` | none |
 | fonts-font-awesome | Debian ships Font Awesome 4.7; the bar icons need version 6 | font-awesome-6 (`make font-awesome-6`) |
