@@ -34,7 +34,12 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - Theme used in gtk: adw-gtk3-dark, Papirus icons
   - <https://github.com/lassekongo83/adw-gtk3>
   - native Wayland GTK apps read the theme from GSettings, so the sway config runs `gsettings set org.gnome.desktop.interface gtk-theme/icon-theme/color-scheme`; `~/.config/gtk-3.0/settings.ini` only covers XWayland apps
-- Display manager: greetd with tuigreet (`make greetd-setup` in hm)
+- Display manager: greetd with [nwg-hello](https://github.com/nwg-piotr/nwg-hello) (graphical, Debian wallpaper), tuigreet as fallback (`make greetd-setup` in hm)
+  - greetd runs `/usr/local/bin/greetd-greeter`: nwg-hello inside a minimal sway session (`/etc/greetd/nwg-hello-sway.conf`); if sway or nwg-hello fails, it starts tuigreet instead
+  - sway gives each screen its native resolution, so the login fills an external monitor (tuigreet alone ran in the text console, which uses one resolution for all screens)
+  - style: `/etc/nwg-hello/nwg-hello.css`, background `/etc/nwg-hello/debian_logo4k.png`; sources in `hm/greetd/`
+  - fallback reason: `sudo journalctl -b -u greetd | grep greetd-greeter`
+  - manual way back to plain tuigreet: Ctrl+Alt+F2, log in, set `command = "tuigreet --time --remember --cmd sway"` in `/etc/greetd/config.toml`, then `sudo systemctl restart greetd`
 - Boot menu: GRUB with `~/wallpapers/debian_logo4k.png` as background (`make grub-background` in hm, see set-up section below)
 - video editing : [kdenlive](https://kdenlive.org/en/)
 - window manager: sway
