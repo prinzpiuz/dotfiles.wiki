@@ -128,11 +128,28 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 
   - `wpctl status` (details: `wpctl inspect <id>`)
 
-- **Lid closing**
+- **Lid closing** (laptop used with the lid closed on an external monitor)
 
-  - `cat /etc/systemd/logind.conf`
+  - logind must not suspend on lid close. Without this, the laptop suspends once swayidle turns the monitor off (after 10 min idle): logind then sees no active external display, so the lid-closed state counts as undocked.
+  - drop-in `/etc/systemd/logind.conf.d/lid.conf` (`/etc/systemd/logind.conf` stays as shipped):
 
-  <https://faq.i3wm.org/question/5629/how-to-prevent-sleep-on-laptop-lid-close/index.html>
+    ```ini
+    [Login]
+    HandleLidSwitch=ignore
+    HandleLidSwitchExternalPower=ignore
+    HandleLidSwitchDocked=ignore
+    ```
+
+  - apply with a reboot; check with `systemd-analyze cat-config systemd/logind.conf | grep HandleLid`
+  - the sway config disables the built-in keyboard while the lid is closed and enables it again when opened:
+
+    ```
+    set $laptop_kbd "1:1:AT_Translated_Set_2_keyboard"
+    bindswitch --reload --locked lid:on input $laptop_kbd events disabled
+    bindswitch --reload --locked lid:off input $laptop_kbd events enabled
+    ```
+
+  - find the keyboard identifier with `swaymsg -t get_inputs` (run inside sway)
 
 - **external monitor**
 
