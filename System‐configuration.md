@@ -38,6 +38,9 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
   - greetd runs `/usr/local/bin/greetd-greeter`: nwg-hello inside a minimal sway session (`/etc/greetd/nwg-hello-sway.conf`); if sway or nwg-hello fails, it starts tuigreet instead
   - sway gives each screen its native resolution, so the login fills an external monitor (tuigreet alone ran in the text console, which uses one resolution for all screens)
   - style: `/etc/nwg-hello/nwg-hello.css`, background `/etc/nwg-hello/debian_logo4k.png`; sources in `hm/greetd/`
+  - layout: login form on the right, no clock or date (`/etc/nwg-hello/nwg-hello-template.glade`, a copy of nwg-hello's built-in template, selected by `template-name` in `/etc/nwg-hello/nwg-hello.json`)
+  - greeting "Free As In Freedom": `welcome` in `/etc/nwg-hello/en_US`
+  - preview inside sway without logging out: `nwg-hello -t -d`
   - fallback reason: `sudo journalctl -b -u greetd | grep greetd-greeter`
   - manual way back to plain tuigreet: Ctrl+Alt+F2, log in, set `command = "tuigreet --time --remember --cmd sway"` in `/etc/greetd/config.toml`, then `sudo systemctl restart greetd`
 - Boot menu: GRUB with `~/wallpapers/debian_logo4k.png` as background (`make grub-background` in hm, see set-up section below)
