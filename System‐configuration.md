@@ -35,6 +35,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
   - <https://github.com/lassekongo83/adw-gtk3>
   - native Wayland GTK apps read the theme from GSettings, so the sway config runs `gsettings set org.gnome.desktop.interface gtk-theme/icon-theme/color-scheme`; `~/.config/gtk-3.0/settings.ini` only covers XWayland apps
 - Display manager: greetd with tuigreet (`make greetd-setup` in hm)
+- Boot menu: GRUB with `~/wallpapers/debian_logo4k.png` as background (`make grub-background` in hm, see set-up section below)
 - video editing : [kdenlive](https://kdenlive.org/en/)
 - window manager: sway
 	- status bar (swaybar): [i3-status-rust](https://github.com/greshake/i3status-rust)
@@ -49,7 +50,6 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - Wallpaper: swaybg (`output * bg` in the sway config)
 - Menu: fuzzel, with Papirus icons
   - `sudo apt install papirus-icon-theme`
-- Speed test: [librespeed](https://github.com/librespeed/speedtest-cli)
 - Clipboard utility: copyq
 - File manager: [yazi](https://github.com/sxyazi/yazi) (`make yazi` in hm)
 - Image viewer: [swayimg](https://github.com/artemsen/swayimg)
@@ -173,6 +173,16 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- script used is [wiki_auto_push.sh](https://github.com/prinzpiuz/System-Scripts/blob/main/wiki_auto_push.sh)
 	- And running on `rc.local`
 
+- **GRUB menu background**
+	- `make grub-background` in hm (also part of `make system-tools`); needs `~/wallpapers/` from chezmoi first
+	- what it does:
+		- copies `~/wallpapers/debian_logo4k.png` to `/boot/grub/debian_logo4k.png`, so GRUB does not read from the home folder
+		- writes `/etc/default/grub.d/background.cfg` with `GRUB_BACKGROUND="/boot/grub/debian_logo4k.png"`; `/etc/default/grub` stays as shipped
+		- runs `sudo update-grub`, then prints the `background_image` line from `/boot/grub/grub.cfg`
+	- check: `update-grub` prints `Found background image: /boot/grub/debian_logo4k.png`; reboot to see it
+	- GRUB stretches the 1920x1080 image to the screen; if the menu looks blurry, add `GRUB_GFXMODE=1366x768` to the same `.cfg` and run `sudo update-grub`
+	- undo: `sudo rm /etc/default/grub.d/background.cfg && sudo update-grub`
+
 - **Bluetooth Headset Battery Level**
 	- package using is [Bluetooth_Headset_Battery_Level](https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level)
 	- there was an installation error before for pybluez
@@ -181,3 +191,56 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 
 - sound issue in ThinkPad E14 gen 2
   - <https://askubuntu.com/questions/1243369/sound-card-not-detected-ubuntu-20-04-sof-audio-pci>
+
+## Removed and obsolete packages
+
+Decisions taken while moving from Debian 11 + i3 + PulseAudio to Debian 13 + sway + PipeWire. "None" means nothing replaces it.
+
+| Software | Removed reason | Alternative used |
+|---|---|---|
+| i3 | X11 only; the desktop moved to Wayland | sway |
+| i3status | i3's own bar | i3status-rust in swaybar |
+| i3-nagbar | X11 only | swaynag (comes with sway) |
+| LightDM, lightdm-gtk-greeter, slick-greeter | X11 display manager | greetd + tuigreet |
+| feh | X11 wallpaper setter | swaybg (`output * bg` in the sway config) |
+| picom | not needed: sway composites windows itself | none |
+| xrandr scripts (`display.sh`, `laptop.sh`, `redetect.sh`), autorandr, arandr | X11 only | kanshi profiles, wdisplays |
+| xscreensaver + gluqlo, betterlockscreen / i3lock, xautolock, xss-lock | X11 only | swayidle + swaylock |
+| maim | X11 only | grim + slurp |
+| rofi + greenclip | X11 only | fuzzel, CopyQ |
+| autokey | X11 only, does not work on Wayland | none |
+| libxcb-\*-dev, libxkbcommon-x11-dev, libpam0g-dev, libev-dev, libsdl\*-dev | only built i3lock-color and gluqlo | none |
+| PulseAudio, pulseaudio-module-bluetooth, pavucontrol | replaced by PipeWire | pipewire-audio, WirePlumber, `~/bin/audio-*-menu.sh` (`$mod+a` / `$mod+z`) |
+| NoiseTorch | built for PulseAudio; last release June 2022 | Easy Effects (RNNoise noise reduction) |
+| KDE Connect | not needed | none |
+| fam, qt5-qmltooling-plugins, phonon4qt5-backend-gstreamer, voikko-fi, hspell | old KDE Connect extras; fam is not in Debian 13 and broke `make desktop-apps` | none |
+| fonts-font-awesome | Debian ships Font Awesome 4.7; the bar icons need version 6 | font-awesome-6 (`make font-awesome-6`) |
+| arc-theme | only package that pulled in GTK2 | adw-gtk3-dark |
+| dconf-cli | not needed | `gsettings` from libglib2.0-bin |
+| lxpolkit | replaced by a modern, minimal agent | soteria (GTK4) |
+| network-manager-gnome (nm-applet) | not used; no tray applet | nmcli, nmtui |
+| thunar, thunar-archive-plugin, tumbler | replaced by a terminal file manager | yazi |
+| eog | GNOME image viewer | swayimg |
+| python3-pip | uv handles Python tools | uv |
+| pyenv | uv manages Python versions | uv |
+| Python 2.7, Python 3.7–3.14 built into `/usr/local`, `/opt/Python-3.7.13` | gone from Debian or replaced | uv |
+| openjdk-11, openjdk-17 | not in Debian 13 | decide during the Flutter setup (Debian 13 has openjdk-21) |
+| Firefox ESR | wanted the release version | Firefox from Mozilla's APT repo |
+| Mullvad VPN app | not needed | WireGuard through NetworkManager (wireguard-tools) |
+| openvpn3 | not needed | WireGuard through NetworkManager |
+| Bitwarden desktop | not needed | Bitwarden CLI |
+| Bitwarden CLI from npm (`@bitwarden/cli`) | needed Node.js and a global npm install | standalone `bw` binary (`make bitwarden-cli`, version and SHA-256 pinned) |
+| Stripe CLI | not needed | none |
+| MySQL client | not needed | none |
+| solaar | not needed | none |
+| neofetch | not in Debian 13 | fastfetch |
+| thermald | little benefit on the E470: the firmware already manages heat | none |
+| power-profiles-daemon | conflicts with TLP; removed when TLP is installed | TLP (`make tlp-setup`, charge thresholds 75/80) |
+| ClamAV (clamav, clamav-daemon, clamav-freshclam) | no on-access or scheduled scans; clamd used about 1 GB RAM; little value on a single-user desktop | none |
+| librespeed-cli | no longer needed | none |
+| Spotify (hm target) | no longer needed in hm | none |
+| `startup_run.sh` (`~/bin`) | only created `/tmp/ScreenShots` | `mkdir -p` in the sway screenshot binding |
+| docker-compose v1 (`/usr/local/bin`) | replaced upstream | Docker Compose plugin |
+| exfat-utils | not in Debian 13 | exfatprogs |
+| software-properties-common, apt-transport-https | not needed: apt has HTTPS support built in | apt |
+| appimagelauncher | not in Debian; AppImages run without it | none |
