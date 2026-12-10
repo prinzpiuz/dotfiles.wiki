@@ -10,6 +10,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - Power Management: TLP
 - Audio: PipeWire + WirePlumber; `pipewire-pulse` serves apps that only speak PulseAudio
   - output / input switch menus: `$mod+a` / `$mod+z` (`~/bin/audio-*-menu.sh`)
+  - Easy Effects: microphone noise reduction (RNNoise) for calls, equalizer for music (`make audio` in hm)
 - Browsers
   - Firefox (release, not ESR) from Mozilla's APT repo, pinned above Debian (`make firefox` in hm)
   - Google Chrome from Google's APT repo (`make google-chrome` in hm)
@@ -70,9 +71,6 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
   - unlocked at login: `libpam-gnome-keyring` provides `pam_gnome_keyring.so`, which Debian's `/etc/pam.d/greetd` already calls
   - keyring password must stay equal to the login password (change it with `passwd` so PAM updates both)
 - Idle and lock: swayidle + swaylock (lock after 5 min idle, screen off after 10, lock before sleep; manual lock `$mod+9`)
-- Antivirus [clamAV](https://www.clamav.net/)
-  - [Documentation](https://docs.clamav.net/)
-  - [Archwiki](https://wiki.archlinux.org/title/ClamAV)
 - Disk Health, Checking [S.M.R.T](https://wiki.archlinux.org/title/S.M.A.R.T.)
 - Finance Management
   - [Ledger-CLI](https://ledger-cli.org/)
@@ -124,7 +122,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - **To set USB microphone as default one**
 
   - `wpctl set-default <id>`, or pick it in the `$mod+z` menu; WirePlumber remembers the choice
-  - Noise Suppressor used is [NoiseTorch](https://github.com/noisetorch/NoiseTorch)
+  - noise suppression: Easy Effects (see Audio above)
 
 - **sources can be listed with this command**
 
