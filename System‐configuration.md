@@ -77,7 +77,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - Keyring (Secret Service for VS Code, Chrome, git, gh): gnome-keyring
   - unlocked at login: `libpam-gnome-keyring` provides `pam_gnome_keyring.so`, which Debian's `/etc/pam.d/greetd` already calls
   - keyring password must stay equal to the login password (change it with `passwd` so PAM updates both)
-- Idle and lock: swayidle + swaylock (lock after 5 min idle, screen off after 10, lock before sleep; manual lock `$mod+9`)
+- Idle, screensaver and lock: swayidle + [FlipClock](https://github.com/AlynxZhou/flipclock) + swaylock with the Debian wallpaper (FlipClock after 5 min idle, lock after 10, screen off after 15, no idle suspend; manual lock `$mod+9`); see set-up section below
 - Disk Health, Checking [S.M.R.T](https://wiki.archlinux.org/title/S.M.A.R.T.)
 - Finance Management
   - [Ledger-CLI](https://ledger-cli.org/)
@@ -135,7 +135,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 
 - **Lid closing** (laptop used with the lid closed on an external monitor)
 
-  - logind must not suspend on lid close. Without this, the laptop suspends once swayidle turns the monitor off (after 10 min idle): logind then sees no active external display, so the lid-closed state counts as undocked.
+  - logind must not suspend on lid close. Without this, the laptop suspends once swayidle turns the monitor off (after 15 min idle): logind then sees no active external display, so the lid-closed state counts as undocked.
   - drop-in `/etc/systemd/logind.conf.d/lid.conf` (`/etc/systemd/logind.conf` stays as shipped):
 
     ```ini
@@ -266,6 +266,25 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- editors: Neovim uses `wl-copy`/`wl-paste` by itself (no `vim.g.clipboard` in the config, `clipboard=unnamedplus`); check with `:checkhealth provider`. VS Code and Zed use the system clipboard, so their copies are recorded too.
 	- removing CopyQ: `sudo apt purge copyq`, then delete `~/.config/copyq` (its old history is in there)
 
+- **Screensaver and lock screen**
+	- idle stages (swayidle, sway config):
+
+		| Idle time | Action |
+		|---|---|
+		| 5 min | FlipClock full screen; any key or mouse movement closes it |
+		| 10 min | FlipClock closes, swaylock locks |
+		| 15 min | screens off (`output * power off`), back on with any input |
+		| never | suspend: no idle suspend, so restic backups keep running; `before-sleep` locks only on a manual suspend |
+
+	- lock screen: `swaylock -f -i ~/wallpapers/debian_logo4k.png -s fill -c 000000`; `-i` applies the image to every output and `-s fill` scales it to cover each one, external monitors included. Manual lock: `$mod+9`, or `l` in the system menu.
+	- FlipClock (gluqlo is X11 only): `make flipclock` in hm (part of `wm`) builds tag `v2.10.0` with meson (`libsdl2-dev`, `libsdl2-ttf-dev`, `meson`, `ninja-build`) and installs it to `/usr/local`
+		- runs under Wayland with `SDL_VIDEODRIVER=wayland`
+		- on Linux it does not quit on input by itself (that is only in its Windows screensaver mode), so swayidle's `resume` runs `pkill -x flipclock`; `q` or `Esc` also close it
+		- look: `~/.config/flipclock.conf` (chezmoi): black background, `#161616` cards, light grey digits, 24-hour. Other options (`ampm`, `show_second`, `font`, `text_scale`, `card_scale`): see `dists/flipclock.conf` in its source
+		- preview: `SDL_VIDEODRIVER=wayland flipclock`
+		- with several monitors, Wayland does not let FlipClock choose the output for its windows; check how it behaves with the external monitor
+	- after changing the swayidle line, log in again (sway starts swayidle only at login), or restart it: `pkill -x swayidle`, then `swaymsg exec "swayidle -w ..."` with the line from the sway config
+
 - **Bluetooth headset and battery level**
 	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
 	- the i3status-rs `bluetooth` block shows the battery level that BlueZ reports (`$percentage`); right-click the block to connect or disconnect
@@ -289,11 +308,11 @@ Decisions taken while moving from Debian 11 + i3 + PulseAudio to Debian 13 + swa
 | feh | X11 wallpaper setter | swaybg (`output * bg` in the sway config) |
 | picom | not needed: sway composites windows itself | none |
 | xrandr scripts (`display.sh`, `laptop.sh`, `redetect.sh`), autorandr, arandr | X11 only | kanshi profiles, wdisplays |
-| xscreensaver + gluqlo, betterlockscreen / i3lock, xautolock, xss-lock | X11 only | swayidle + swaylock |
+| xscreensaver + gluqlo, betterlockscreen / i3lock, xautolock, xss-lock | X11 only | swayidle + FlipClock (screensaver) + swaylock (lock, Debian wallpaper) |
 | maim | X11 only | grim + slurp |
 | rofi + greenclip | X11 only | fuzzel, cliphist |
 | autokey | X11 only, does not work on Wayland | none |
-| libxcb-\*-dev, libxkbcommon-x11-dev, libpam0g-dev, libev-dev, libsdl\*-dev | only built i3lock-color and gluqlo | none |
+| libxcb-\*-dev, libxkbcommon-x11-dev, libpam0g-dev, libev-dev | only built i3lock-color and gluqlo | none (libsdl2-dev and libsdl2-ttf-dev are back, for FlipClock) |
 | PulseAudio, pulseaudio-module-bluetooth, pavucontrol | replaced by PipeWire | pipewire-audio, WirePlumber, `~/bin/audio-*-menu.sh` (`$mod+a` / `$mod+z`) |
 | NoiseTorch | built for PulseAudio; last release June 2022 | Easy Effects (RNNoise noise reduction) |
 | Bluetooth_Headset_Battery_Level (pybluez) | pybluez is unmaintained and needed a workaround to install | BlueZ battery level in the i3status-rs `bluetooth` block |
