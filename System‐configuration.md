@@ -135,6 +135,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		| groups | adds the user to `systemd-journal` and `docker` (skips missing groups) | `journalctl` without sudo; `docker` without sudo and for the i3status-rs docker block. The docker group is root-equivalent. |
 		| lid | `/etc/systemd/logind.conf.d/lid.conf` (see Lid closing below) | no suspend when the lid closes |
 		| security updates | `/etc/apt/apt.conf.d/20auto-upgrades` (daily list refresh and unattended-upgrade) and `52unattended-upgrades-security-only` | Debian's default also installs stable point-release updates (`label=Debian`); the 52 file clears the origin list with apt's `#clear` and allows only Debian-Security. No automatic reboot. |
+		| personal folders | `~/projects/hobby`, `~/projects/Kodnkin`, `~/projects/work`, `~/Documents`, `~/Media`, `~/Notes` (no sudo; existing folders stay as they are) | same layout as the old machine; zsh makes `cd` aliases for the repos in `hobby` and `Kodnkin`, and git uses the work identity under `projects/work/Nuventure` |
 		| hm targets | `tlp-setup`, `bat-setup`, `grub-background`, `greetd-setup` | the settings that already had their own targets |
 
 	- security updates: package `unattended-upgrades` (hm `system-tools`); check the origins with `apt-config dump | grep -A3 Origins-Pattern`, test with `sudo unattended-upgrade --dry-run --debug`, logs in `/var/log/unattended-upgrades/`
@@ -317,6 +318,27 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		- the `qt5ct` program edits the same files (GUI); run `chezmoi re-add` afterwards
 		- why not `QT_QPA_PLATFORMTHEME=gtk3`: with Qt5 it only takes the font and file dialog from GTK, not the colours (tested with VLC)
 		- Qt6 apps: none installed now; they would need `qt6ct` with the same colour file and `QT_QPA_PLATFORMTHEME=qt6ct`
+
+- **Scratchpad windows: IPython calculator and yazi** (floating over the current window)
+	- one script for both: `~/.config/sway/scratchpad.sh <app_id> <title> <command>`. If a window with that `app_id` exists, it runs `scratchpad show` (shows it, or hides it if it is already shown); if not, it starts `kitty --class <app_id> <command>`. A sway `for_window` rule for the `app_id` floats it, sizes it in percent of the output (`ppt`), centres it and moves it to the scratchpad.
+	- windows are matched by `app_id`, not by title, because the shell, IPython and yazi change the title
+	- each window is its own kitty process (no `--single-instance`), with background `#161616` and 10 px padding so it stands out over a black terminal
+	- nothing starts at login; the first key press starts the program (about 1 s)
+
+		| Keys | Window | Size | Close |
+		|---|---|---|---|
+		| Alt+p | IPython (`app_id` `scratchpad-ipython`) | 55% x 45% | `exit` or Ctrl+D |
+		| Alt+f | yazi (`app_id` `scratchpad-yazi`) | 75% x 70% | `q` |
+		| Alt+Shift+f | full screen toggle (moved from Alt+f) | | |
+
+	- after a close, the next key press starts a fresh program; while it is only hidden, IPython variables and the yazi folder stay
+	- IPython: `make ipython` in hm (`uv tool`, part of the `python` group). Profile in `~/.ipython/profile_default` (chezmoi):
+		- `ipython_config.py`: no banner, no exit question, `linux` colours (for a dark background)
+		- `startup/00-calc.py`: standard library only; `from math import *` (`sqrt`, `pi`, `log`, `factorial`, ...), `cmath`, `statistics` (`mean`, `median`, `stdev`), `Fraction`, `Decimal`, `random`, `datetime as dt`
+		- own functions: add another file to `startup/`, for example `10-mine.py`; IPython runs them in name order
+		- extra packages (not installed): `uv tool install ipython --with numpy --with sympy`
+	- yazi: `make yazi` in hm (`rust-tools`). Files that yazi opens in a terminal program (nvim) open inside the floating window; images, PDFs and other GUI apps open as normal windows.
+	- cost: about 130-150 MB of memory per window while it runs (kitty plus the program, measured as PSS), no CPU while idle or hidden. Close it to free the memory.
 
 - **Bluetooth headset and battery level**
 	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
