@@ -345,6 +345,54 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- the i3status-rs `bluetooth` block shows the battery level that BlueZ reports (`$percentage`); right-click the block to connect or disconnect
 	- check: `bluetoothctl info <MAC>` shows a `Battery Percentage` line. If it does not, BlueZ's experimental features may be needed.
 	- the headset MAC is in chezmoi `.chezmoidata.toml` (`headphones_mac`); the i3status-rs config and the fish `bt` abbr are templates that read it
+
+- **Migrating data from the old machine (rsync over SSH)**
+	- rsync is in hm `system-tools`. It is better than scp here: an interrupted copy continues when the same command runs again, `--dry-run` shows what would be copied, `--exclude` skips caches, and `-a` keeps permissions, timestamps and symlinks.
+	- prerequisites: both machines on the same network (an Ethernet cable is much faster than 2.4 GHz Wi-Fi); the old machine runs an SSH server (`sudo apt install openssh-server`, check with `systemctl status ssh`); its address from `ip -4 addr`
+	- run everything on the new machine. Set the old machine once per shell (fish):
+
+		```fish
+		set OLD user@192.168.1.10   # user and IP address of the old machine
+		```
+
+	- folders (the source path ends with `/`: copy the contents into the target folder, not the folder itself into it):
+
+		```fish
+		set RS rsync -aHAX --info=progress2 --partial \
+		    --exclude node_modules --exclude .venv --exclude __pycache__ --exclude .cache
+
+		$RS --dry-run $OLD:projects/hobby/    ~/projects/hobby/
+		$RS $OLD:projects/hobby/    ~/projects/hobby/
+		$RS $OLD:projects/Kodnkin/  ~/projects/Kodnkin/
+		$RS $OLD:Documents/         ~/Documents/
+		$RS $OLD:Pictures/          ~/Pictures/   # use the real folder name of the images folder
+		```
+
+	- `-a` permissions, timestamps, symlinks; `-H` hard links; `-A` ACLs; `-X` extended attributes; `--partial` keeps a half-copied file so the next run continues it
+	- run the dry run first for each folder; if a copy stops, run the same line again
+	- no `--delete`: it would remove files on the new machine that are not on the old one
+	- check: run the same line with `--dry-run` again; it lists no files when both sides are the same
+	- Python virtual environments (`.venv`) are not copied: they contain absolute paths and the old Python version. Make them again in each project (`uv sync` or `python3 -m venv .venv`).
+
+- **Obsidian vault**
+	- everything that belongs to a vault is inside its folder: the notes, and `.obsidian/` with the settings, hotkeys, appearance, themes, CSS snippets and community plugins (`.obsidian/plugins/<id>/`: code `main.js` and settings `data.json`). Copying the vault folder with rsync moves all of it.
+	- outside the vault: `~/.config/obsidian/obsidian.json` (list of known vaults) and window state. Not needed; open the copied folder once with "Open folder as vault".
+	- the Vim Motions plugin reads its Neovim config from `~/.config/obsidian/` (chezmoi `private_obsidian/obsidian-nvim-init.lua`). The file header says `nvim-init.lua`, the chezmoi file name is `obsidian-nvim-init.lua`: check the path in the plugin settings after the move.
+	- steps:
+		1. on the old machine: run a last Remotely Save sync, then quit Obsidian, so nothing changes during the copy
+		2. vault on the old machine: `~/prinzpiuz-notes/prinzpiuz-notes/` (the folder that contains `.obsidian`; check with `ls -a`). Its contents go straight into `~/Notes`, without the two `prinzpiuz-notes` levels.
+		3. on the new machine: install Obsidian (`make obsidian` prints the download; `sudo dpkg -i <file>.deb`)
+		4. copy the vault, `.obsidian` and `.git` included; `-a` keeps the modification times, which Remotely Save compares:
+
+			```fish
+			rsync -aHAX --info=progress2 --partial --dry-run $OLD:prinzpiuz-notes/prinzpiuz-notes/ ~/Notes/
+			rsync -aHAX --info=progress2 --partial $OLD:prinzpiuz-notes/prinzpiuz-notes/ ~/Notes/
+			```
+
+		5. open Obsidian, "Open folder as vault", select `~/Notes`, allow community plugins when asked
+		6. check: Settings, Community plugins lists the same plugins, enabled; the theme and hotkeys are the same
+		7. Remotely Save: its record of the last sync is stored in the Obsidian app data, not in the vault, so the first sync on the new machine compares all files again. Check its sync preview or log before the first full sync. Its settings, including the remote login, are in `.obsidian/plugins/remotely-save/data.json`: keep that file out of git and public places.
+	- paisa and ledger: `PAISA_CONFIG` and `LEDGER` in fish `conf.d/env.fish` point to `~/Notes/Notes/Finance/paisa/` (the old `dot_zshrc` still has the old path)
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
