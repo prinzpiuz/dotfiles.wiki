@@ -260,7 +260,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- `Insert`: pick an entry in fuzzel, it is copied back to the clipboard; paste as usual. Apps no longer receive plain Insert; `Shift+Insert` (paste) still works.
 	- `Super+Shift+v`: pick an entry to delete from the history
 	- picker script: `~/.config/sway/clipboard.sh` (`pick` or `delete`). fuzzel shows only the preview (`--with-nth=2`) and returns the full `id<TAB>preview` line that `cliphist decode` needs. Esc leaves the clipboard unchanged.
-	- images show as `[[ binary data 34 KiB png 1920x1080 ]]` in the list; they are copied back unchanged
+	- images show with a thumbnail next to `[[ binary data 34 KiB png 1920x1080 ]]`; they are copied back unchanged. Thumbnails are made once per entry with `gdk-pixbuf-thumbnailer` (hm: `libgdk-pixbuf2.0-bin`), passed to fuzzel as entry icons (`\0icon\x1f<path>`), and kept in `~/.cache/cliphist/thumbs`; thumbnails of deleted entries are removed on the next open
 	- wipe the whole history: `cliphist wipe`
 	- passwords: copied passwords are saved too. wl-clipboard never marks clipboard data as sensitive (see `man wl-paste`, `CLIPBOARD_STATE`), so cliphist cannot skip them. Delete them with `Super+Shift+v`, or run `cliphist wipe`.
 	- editors: Neovim uses `wl-copy`/`wl-paste` by itself (no `vim.g.clipboard` in the config, `clipboard=unnamedplus`); check with `:checkhealth provider`. VS Code and Zed use the system clipboard, so their copies are recorded too.
