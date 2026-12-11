@@ -124,6 +124,22 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 
 - <https://superuser.com/questions/434939/match-a-line-until-a-but-without-the-when-parsing-a-file-with-a-regex>
 
+- **After a fresh install: `make post-install`** (hm, `post-install.sh`)
+	- order on a new machine: `make all` (or at least `make wm system-tools`), `chezmoi apply`, then `make post-install`; log out and back in afterwards, and reboot if the logind file was written
+	- every step checks the current state first, so the script can be run again; it needs sudo
+	- steps:
+
+		| Step | What it sets | Why |
+		|---|---|---|
+		| locale | `LANG=en_IN.UTF-8` in `/etc/default/locale` (`update-locale`) | `en_IN` alone is ISO-8859-1; Wayland apps then cannot load the keyboard compose table (dead keys) |
+		| groups | adds the user to `systemd-journal` and `docker` (skips missing groups) | `journalctl` without sudo; `docker` without sudo and for the i3status-rs docker block. The docker group is root-equivalent. |
+		| lid | `/etc/systemd/logind.conf.d/lid.conf` (see Lid closing below) | no suspend when the lid closes |
+		| security updates | `/etc/apt/apt.conf.d/20auto-upgrades` (daily list refresh and unattended-upgrade) and `52unattended-upgrades-security-only` | Debian's default also installs stable point-release updates (`label=Debian`); the 52 file clears the origin list with apt's `#clear` and allows only Debian-Security. No automatic reboot. |
+		| hm targets | `tlp-setup`, `bat-setup`, `grub-background`, `greetd-setup` | the settings that already had their own targets |
+
+	- security updates: package `unattended-upgrades` (hm `system-tools`); check the origins with `apt-config dump | grep -A3 Origins-Pattern`, test with `sudo unattended-upgrade --dry-run --debug`, logs in `/var/log/unattended-upgrades/`
+	- if the login screen falls back to tuigreet: `sudo usermod -aG video _greetd` (not done by the script)
+
 - **To set USB microphone as default one**
 
   - `wpctl set-default <id>`, or pick it in the `$mod+z` menu; WirePlumber remembers the choice
@@ -284,6 +300,23 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		- preview: `SDL_VIDEODRIVER=wayland flipclock`
 		- with several monitors, Wayland does not let FlipClock choose the output for its windows; check how it behaves with the external monitor
 	- after changing the swayidle line, log in again (sway starts swayidle only at login), or restart it: `pkill -x swayidle`, then `swaymsg exec "swayidle -w ..."` with the line from the sway config
+
+- **Dark theme for dialogs and GTK apps** (file choosers, upload dialogs, GTK3 and GTK4 apps)
+	- theme: adw-gtk3-dark, installed by `make adw-gtk3` in hm (part of `wm`): release `v6.5`, checked against its SHA-256, unpacked to `~/.local/share/themes`
+	- file dialogs: Chrome, Firefox, VS Code and other Electron apps ask the desktop portal for a file chooser; `xdg-desktop-portal-gtk` draws it with GTK3, so it uses this theme
+	- colours: `~/.config/gtk-3.0/gtk.css` (GTK3, adw-gtk3) and `~/.config/gtk-4.0/gtk.css` (GTK4, libadwaita) set the same named colours as dunst and fuzzel: `window_bg_color` `#111111`, `view_bg_color` `#0d0d0d`, header bar and sidebar `#161616`, popovers and cards `#1a1a1a`, text `#e6e6e6`, accent `#0088cc`, destructive and error `#e05561`. Remove a line to get the theme's own colour back.
+	- settings (sway `exec_always gsettings set ...`, read by native Wayland GTK apps): `gtk-theme 'adw-gtk3-dark'`, `color-scheme 'prefer-dark'`, `icon-theme 'Papirus'`, `font-name 'DejaVu Sans 10'`; file chooser `sort-directories-first true` (GTK3 `org.gtk.Settings.FileChooser`, GTK4 `org.gtk.gtk4.Settings.FileChooser`)
+	- `~/.config/gtk-3.0/settings.ini` (XWayland GTK apps): same theme and font; the old `gtk-xft-dpi=147456` (144 dpi, from the 4K monitor under i3) is removed, because sway scales per output
+	- sway floats file and other dialogs in the centre at 900x600: the portal chooser (`app_id="xdg-desktop-portal-gtk"`, opens without a parent window, so sway would tile it), windows titled Save As / Save Image / Save File / Open File / Select File, and X11 dialogs (`window_type`, `window_role`)
+	- after changing the CSS: `systemctl --user restart xdg-desktop-portal-gtk` for file dialogs; reopen other apps
+	- test a file dialog: `gdbus call --session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop --method org.freedesktop.portal.FileChooser.OpenFile "" "Test" "{}"`
+	- other options: more named colours (`gtk.css` of the theme lists them: `headerbar_*`, `sidebar_*`, `card_*`, `popover_*`, `dialog_*`, `destructive_*`, `success_*`, `warning_*`, `error_*`); icon theme (Papirus-Dark, Adwaita); cursor theme and size (`cursor-theme`, `cursor-size` in gsettings, plus `seat * xcursor_theme` in sway); file chooser `show-hidden`, `location-mode`, `show-size-column`, `clock-format`; bookmarks in `~/.config/gtk-3.0/bookmarks`
+	- Qt5 apps (VLC): qt5ct (hm `wm` group), enabled by `export QT_QPA_PLATFORMTHEME=qt5ct` in `~/.profile` (chezmoi). greetd sources `~/.profile` before it starts sway (`source_profile`, default true), so every app sway starts gets it; log in again after changing it.
+		- `~/.config/qt5ct/qt5ct.conf`: style Fusion, `custom_palette=true` with `colors/minimal-dark.conf`, icons Papirus-Dark, fonts DejaVu Sans / DejaVu Sans Mono 10, `standard_dialogs=gtk3` (Qt file dialogs use the dark GTK chooser)
+		- `colors/minimal-dark.conf`: the same palette as GTK (window `#111111`, lists `#0d0d0d`, text `#e6e6e6`, highlight `#0088cc`); 21 colours in Qt palette-role order (WindowText, Button, Light, Midlight, Dark, Mid, Text, BrightText, ButtonText, Base, Window, Shadow, Highlight, HighlightedText, Link, LinkVisited, AlternateBase, NoRole, ToolTipBase, ToolTipText, PlaceholderText), each `#AARRGGBB`
+		- the `qt5ct` program edits the same files (GUI); run `chezmoi re-add` afterwards
+		- why not `QT_QPA_PLATFORMTHEME=gtk3`: with Qt5 it only takes the font and file dialog from GTK, not the colours (tested with VLC)
+		- Qt6 apps: none installed now; they would need `qt6ct` with the same colour file and `QT_QPA_PLATFORMTHEME=qt6ct`
 
 - **Bluetooth headset and battery level**
 	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
