@@ -44,7 +44,6 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
   - fallback reason: `sudo journalctl -b -u greetd | grep greetd-greeter`
   - manual way back to plain tuigreet: Ctrl+Alt+F2, log in, set `command = "tuigreet --time --remember --cmd sway"` in `/etc/greetd/config.toml`, then `sudo systemctl restart greetd`
 - Boot menu: GRUB with `~/wallpapers/debian_logo4k.png` as background (`make grub-background` in hm, see set-up section below)
-- video editing : [kdenlive](https://kdenlive.org/en/)
 - window manager: sway
 	- status bar (swaybar): [i3-status-rust](https://github.com/greshake/i3status-rust)
 	  - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
@@ -58,7 +57,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - Wallpaper: swaybg (`output * bg` in the sway config)
 - Menu: fuzzel, with Papirus icons
   - `sudo apt install papirus-icon-theme`
-- Clipboard utility: copyq
+- Clipboard history: [cliphist](https://github.com/sentriz/cliphist) with fuzzel as the picker (see set-up section below)
 - File manager: [yazi](https://github.com/sxyazi/yazi) (`make yazi` in hm)
 - Image viewer: [swayimg](https://github.com/artemsen/swayimg)
 - File search [fzf](https://github.com/junegunn/fzf)
@@ -255,6 +254,18 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- the same file styles the dmenu menus (dunst actions, `~/bin/audio-*-menu.sh`)
 	- check: `fuzzel --check-config`
 
+- **Clipboard history (cliphist + fuzzel)**
+	- install: `make cliphist` in hm (part of the `wm` group); needs `wl-clipboard`
+	- sway starts `wl-paste --watch cliphist store`, which saves every clipboard change, text and images, to `~/.cache/cliphist` (750 entries, items over 5 MB are skipped). The history is not tracked in chezmoi.
+	- `Insert`: pick an entry in fuzzel, it is copied back to the clipboard; paste as usual. Apps no longer receive plain Insert; `Shift+Insert` (paste) still works.
+	- `Super+Shift+v`: pick an entry to delete from the history
+	- picker script: `~/.config/sway/clipboard.sh` (`pick` or `delete`). fuzzel shows only the preview (`--with-nth=2`) and returns the full `id<TAB>preview` line that `cliphist decode` needs. Esc leaves the clipboard unchanged.
+	- images show as `[[ binary data 34 KiB png 1920x1080 ]]` in the list; they are copied back unchanged
+	- wipe the whole history: `cliphist wipe`
+	- passwords: copied passwords are saved too. wl-clipboard never marks clipboard data as sensitive (see `man wl-paste`, `CLIPBOARD_STATE`), so cliphist cannot skip them. Delete them with `Super+Shift+v`, or run `cliphist wipe`.
+	- editors: Neovim uses `wl-copy`/`wl-paste` by itself (no `vim.g.clipboard` in the config, `clipboard=unnamedplus`); check with `:checkhealth provider`. VS Code and Zed use the system clipboard, so their copies are recorded too.
+	- removing CopyQ: `sudo apt purge copyq`, then delete `~/.config/copyq` (its old history is in there)
+
 - **Bluetooth headset and battery level**
 	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
 	- the i3status-rs `bluetooth` block shows the battery level that BlueZ reports (`$percentage`); right-click the block to connect or disconnect
@@ -280,12 +291,14 @@ Decisions taken while moving from Debian 11 + i3 + PulseAudio to Debian 13 + swa
 | xrandr scripts (`display.sh`, `laptop.sh`, `redetect.sh`), autorandr, arandr | X11 only | kanshi profiles, wdisplays |
 | xscreensaver + gluqlo, betterlockscreen / i3lock, xautolock, xss-lock | X11 only | swayidle + swaylock |
 | maim | X11 only | grim + slurp |
-| rofi + greenclip | X11 only | fuzzel, CopyQ |
+| rofi + greenclip | X11 only | fuzzel, cliphist |
 | autokey | X11 only, does not work on Wayland | none |
 | libxcb-\*-dev, libxkbcommon-x11-dev, libpam0g-dev, libev-dev, libsdl\*-dev | only built i3lock-color and gluqlo | none |
 | PulseAudio, pulseaudio-module-bluetooth, pavucontrol | replaced by PipeWire | pipewire-audio, WirePlumber, `~/bin/audio-*-menu.sh` (`$mod+a` / `$mod+z`) |
 | NoiseTorch | built for PulseAudio; last release June 2022 | Easy Effects (RNNoise noise reduction) |
 | Bluetooth_Headset_Battery_Level (pybluez) | pybluez is unmaintained and needed a workaround to install | BlueZ battery level in the i3status-rs `bluetooth` block |
+| CopyQ | Qt app that ran through XWayland (limited native Wayland support); did not match the dunst/fuzzel look | cliphist + fuzzel (`Insert`) |
+| kdenlive | not used any more | None |
 | KDE Connect | not needed | none |
 | fam, qt5-qmltooling-plugins, phonon4qt5-backend-gstreamer, voikko-fi, hspell | old KDE Connect extras; fam is not in Debian 13 and broke `make desktop-apps` | none |
 | fonts-font-awesome | Debian ships Font Awesome 4.7; the bar icons need version 6 | font-awesome-6 (`make font-awesome-6`) |
