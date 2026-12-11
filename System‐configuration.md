@@ -224,6 +224,37 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- check: `swaymsg -t get_inputs` shows `tap: enabled` for the touchpad
 	- other options (not set): `natural_scroll`, `click_method clickfinger`, `drag_lock`, `pointer_accel`; see `man 5 sway-input`
 
+- **Reload sway** (`Alt+Shift+r` or `Alt+Shift+c`)
+	- runs `~/.config/sway/reload.sh`: checks the config with `sway -C`, then reloads and shows a "Config reloaded" notification
+	- on config errors it does not reload (the running config stays) and shows the first errors in a critical notification
+	- sway has no in-place restart like i3's `restart`; `reload` covers it
+
+- **Notifications (dunst)**, config `~/.config/dunst/dunstrc` (reference: `man 5 dunst`)
+	- look: near-black cards (`#111111`, slightly transparent), 1 px dark border, 10 px rounded corners, 6 px gaps; accent `#0088cc` (the sway focused-workspace colour) for progress bars; red border `#e05561` for critical
+	- position: top-right of the monitor with keyboard focus (`follow = keyboard`), above full-screen windows (`layer = overlay`), at most 5 at once
+	- text: `DejaVu Sans 10`, bold title then the message (`format = "<b>%s</b>\n%b"`)
+	- timeouts: low 5 s, normal 8 s, critical stays until closed
+	- icons: `icon_theme = "Papirus-Dark, Papirus"` with `enable_recursive_icon_lookup = true`; icons are looked up at `min_icon_size` (32). Papirus-Dark inherits breeze-dark, so Papirus must be listed too.
+	- actions and links menu: `dmenu = fuzzel --dmenu`
+	- removed when moving from i3: `geometry` (replaced by `width`, `height`, `offset`, `origin`), `transparency` (X11 only), the kora `icon_path` (theme not installed), dmenu
+	- key bindings (sway config, on Super):
+
+		| Keys | Action |
+		|---|---|
+		| Super+n | close the newest notification |
+		| Super+Shift+n | close all |
+		| Super+` | show the last closed one again |
+		| Super+. | actions and links menu |
+		| Super+m | do-not-disturb on/off |
+
+	- test: `notify-send "Title" "Message"`, `notify-send -u critical ...`, `notify-send -h int:value:60 "Volume 60%"`; restart after editing: `systemctl --user restart dunst`
+
+- **Launcher (fuzzel)**, config `~/.config/fuzzel/fuzzel.ini` (reference: `man 5 fuzzel.ini`); `Alt+d` opens it
+	- same look as dunst: near-black panel, 1 px dark border, 10 px corners; blue `#0088cc` prompt `❯` and matched letters; selected row `#222222`
+	- `DejaVu Sans 11`, Papirus icons, 8 rows, centred, `match-mode = fzf`, apps marked as terminal programs open in `kitty -e`
+	- the same file styles the dmenu menus (dunst actions, `~/bin/audio-*-menu.sh`)
+	- check: `fuzzel --check-config`
+
 - **Bluetooth headset and battery level**
 	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
 	- the i3status-rs `bluetooth` block shows the battery level that BlueZ reports (`$percentage`); right-click the block to connect or disconnect
