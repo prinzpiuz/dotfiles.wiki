@@ -288,25 +288,34 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 
 		| Idle time | Action |
 		|---|---|
-		| 5 min | FlipClock full screen; any key or mouse movement closes it |
-		| 10 min | FlipClock closes, swaylock locks |
-		| 15 min | screens off (`output * power off`), back on with any input |
+		| 15 min | FlipClock full screen. The first key press or mouse movement closes it and shows the lock screen (swaylock). |
+		| 30 min | screens off (`output * power off`) and swaylock locks; any input turns the screens on |
 		| never | suspend: no idle suspend, so restic backups keep running; `before-sleep` locks only on a manual suspend |
 
 	- lock screen: `swaylock -f -i ~/wallpapers/debian_logo4k.png -s fill -c 000000`; `-i` applies the image to every output and `-s fill` scales it to cover each one, external monitors included. Manual lock: `$mod+9`, or `l` in the system menu.
 	- FlipClock (gluqlo is X11 only): `make flipclock` in hm (part of `wm`) builds tag `v2.10.0` with meson (`libsdl2-dev`, `libsdl2-ttf-dev`, `meson`, `ninja-build`) and installs it to `/usr/local`
 		- runs under Wayland with `SDL_VIDEODRIVER=wayland`
-		- on Linux it does not quit on input by itself (that is only in its Windows screensaver mode), so swayidle's `resume` runs `pkill -x flipclock`; `q` or `Esc` also close it
-		- look: `~/.config/flipclock.conf` (chezmoi): black background, `#161616` cards, light grey digits, 24-hour. Other options (`ampm`, `show_second`, `font`, `text_scale`, `card_scale`): see `dists/flipclock.conf` in its source
+		- on Linux it does not quit on input by itself (that is only in its Windows screensaver mode), so swayidle's `resume` runs `pkill -x flipclock; swaylock ...`
+		- why the lock comes after the clock and not under it: a locked session shows only the lock screen, so no window, the clock included, can show on top of swaylock. Until the first input or the 30 min lock, the session is unlocked behind the clock; notifications (dunst, overlay layer) still show on top of it.
+		- patched build: on Linux FlipClock always calls `SDL_DisableScreenSaver()`, which on Wayland is an idle inhibitor. sway then reports activity as soon as the clock starts: swayidle runs `resume` at once, real input later does nothing (only `Esc` or `q` closed the clock), and the later timeouts never come. The hm target removes that one call with `sed` before the build (and fails if the line has changed); sway starts it with `SDL_VIDEO_ALLOW_SCREENSAVER=1` so SDL does not add its own inhibitor. swayidle 1.8 has no option to ignore inhibitors.
+		- check: while the clock runs, `swaymsg -t get_tree` shows `"idle_inhibitors": {"user": "none", "application": "none"}` for `app_id` `flipclock`
+		- look: `~/.config/flipclock.conf` (chezmoi): black background, `#161616` cards, light grey digits, 12-hour (`ampm = true`). Other options (`ampm`, `show_second`, `font`, `text_scale`, `card_scale`): see `dists/flipclock.conf` in its source
 		- preview: `SDL_VIDEODRIVER=wayland flipclock`
 		- with several monitors, Wayland does not let FlipClock choose the output for its windows; check how it behaves with the external monitor
 	- after changing the swayidle line, log in again (sway starts swayidle only at login), or restart it: `pkill -x swayidle`, then `swaymsg exec "swayidle -w ..."` with the line from the sway config
+
+- **UI font: Inter** (everywhere except code)
+	- package `fonts-inter-variable` (hm `fonts`); its family name is `Inter Variable`. `~/.config/fontconfig/fonts.conf` maps `Inter` to it, so every config says `Inter`.
+	- fontconfig `sans-serif` and `system-ui` prefer Inter: Chrome, Firefox and the VS Code menus use it. `monospace` is not changed.
+	- set in: gsettings `font-name 'Inter 10'` and `gtk-3.0/settings.ini` (GTK), qt5ct general font `Inter,10`, dunst `Inter 10`, fuzzel `Inter:size=11`, sway window titles `pango:Inter 10`
+	- not changed: the sway bar (monospace, so numbers do not change width), kitty and Neovim (FiraCode Nerd Font 10), VS Code editor and terminal (FiraCode Nerd Font 13)
+	- check: `fc-match sans-serif` prints `InterVariable.ttf: "Inter Variable"`. Chrome and Qt apps pick it up after a new login.
 
 - **Dark theme for dialogs and GTK apps** (file choosers, upload dialogs, GTK3 and GTK4 apps)
 	- theme: adw-gtk3-dark, installed by `make adw-gtk3` in hm (part of `wm`): release `v6.5`, checked against its SHA-256, unpacked to `~/.local/share/themes`
 	- file dialogs: Chrome, Firefox, VS Code and other Electron apps ask the desktop portal for a file chooser; `xdg-desktop-portal-gtk` draws it with GTK3, so it uses this theme
 	- colours: `~/.config/gtk-3.0/gtk.css` (GTK3, adw-gtk3) and `~/.config/gtk-4.0/gtk.css` (GTK4, libadwaita) set the same named colours as dunst and fuzzel: `window_bg_color` `#111111`, `view_bg_color` `#0d0d0d`, header bar and sidebar `#161616`, popovers and cards `#1a1a1a`, text `#e6e6e6`, accent `#0088cc`, destructive and error `#e05561`. Remove a line to get the theme's own colour back.
-	- settings (sway `exec_always gsettings set ...`, read by native Wayland GTK apps): `gtk-theme 'adw-gtk3-dark'`, `color-scheme 'prefer-dark'`, `icon-theme 'Papirus'`, `font-name 'DejaVu Sans 10'`; file chooser `sort-directories-first true` (GTK3 `org.gtk.Settings.FileChooser`, GTK4 `org.gtk.gtk4.Settings.FileChooser`)
+	- settings (sway `exec_always gsettings set ...`, read by native Wayland GTK apps): `gtk-theme 'adw-gtk3-dark'`, `color-scheme 'prefer-dark'`, `icon-theme 'Papirus'`, `font-name 'Inter 10'`; file chooser `sort-directories-first true` (GTK3 `org.gtk.Settings.FileChooser`, GTK4 `org.gtk.gtk4.Settings.FileChooser`)
 	- `~/.config/gtk-3.0/settings.ini` (XWayland GTK apps): same theme and font; the old `gtk-xft-dpi=147456` (144 dpi, from the 4K monitor under i3) is removed, because sway scales per output
 	- sway floats file and other dialogs in the centre at 900x600: the portal chooser (`app_id="xdg-desktop-portal-gtk"`, opens without a parent window, so sway would tile it), windows titled Save As / Save Image / Save File / Open File / Select File, and X11 dialogs (`window_type`, `window_role`)
 	- after changing the CSS: `systemctl --user restart xdg-desktop-portal-gtk` for file dialogs; reopen other apps
