@@ -124,6 +124,13 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 
 - <https://superuser.com/questions/434939/match-a-line-until-a-but-without-the-when-parsing-a-file-with-a-regex>
 
+- **chezmoi config (auto commit and push)**
+	- the config template in the source folder must be named `.chezmoi.toml.tmpl`, with the leading dot. `chezmoi init` reads only that name and writes `~/.config/chezmoi/chezmoi.toml`. Without the dot chezmoi treats it as an ordinary dotfile and `chezmoi apply` writes it to `~/chezmoi.toml`, which nothing reads.
+	- the template sets nvim for `edit`, `diff` and `merge`, `git.autoCommit = true` and `git.autoPush = true`, and relative paths in `chezmoi status`
+	- on a new machine, and after changing the template: `chezmoi init` (with the source folder already present it only writes the config)
+	- check: `chezmoi doctor | grep config-file` shows `~/.config/chezmoi/chezmoi.toml` found
+	- `edit_and_apply <file>` (fish `functions/my_functions.fish`): `chezmoi edit` then `chezmoi apply`; with the config above the edit is committed and pushed. Auto commit covers only changes made through chezmoi commands (`edit`, `add`, `re-add`), not edits in the source folder with git.
+
 - **After a fresh install: `make post-install`** (hm, `post-install.sh`)
 	- order on a new machine: `make all` (or at least `make wm system-tools`), `chezmoi apply`, then `make post-install`; log out and back in afterwards, and reboot if the logind file was written
 	- every step checks the current state first, so the script can be run again; it needs sudo
@@ -293,11 +300,13 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		| never | suspend: no idle suspend, so restic backups keep running; `before-sleep` locks only on a manual suspend |
 
 	- lock screen: `swaylock -f -i ~/wallpapers/debian_logo4k.png -s fill -c 000000`; `-i` applies the image to every output and `-s fill` scales it to cover each one, external monitors included. Manual lock: `$mod+9`, or `l` in the system menu.
+	- screensaver now: `$mod+Shift+9` runs `~/.config/sway/screensaver.sh`: FlipClock at once; the first key press or mouse movement after it shows the lock screen and closes the clock. A second, short-lived swayidle (`timeout 1 true resume ...`) notices that input; the 1 s stops the key press itself from locking. The desktop is unlocked behind the clock until then (notifications still show), so use `$mod+9` when leaving the laptop in a shared place. Does nothing if FlipClock is already running.
 	- FlipClock (gluqlo is X11 only): `make flipclock` in hm (part of `wm`) builds tag `v2.10.0` with meson (`libsdl2-dev`, `libsdl2-ttf-dev`, `meson`, `ninja-build`) and installs it to `/usr/local`
 		- runs under Wayland with `SDL_VIDEODRIVER=wayland`
 		- on Linux it does not quit on input by itself (that is only in its Windows screensaver mode), so swayidle's `resume` runs `pkill -x flipclock; swaylock ...`
 		- why the lock comes after the clock and not under it: a locked session shows only the lock screen, so no window, the clock included, can show on top of swaylock. Until the first input or the 30 min lock, the session is unlocked behind the clock; notifications (dunst, overlay layer) still show on top of it.
 		- patched build: on Linux FlipClock always calls `SDL_DisableScreenSaver()`, which on Wayland is an idle inhibitor. sway then reports activity as soon as the clock starts: swayidle runs `resume` at once, real input later does nothing (only `Esc` or `q` closed the clock), and the later timeouts never come. The hm target removes that one call with `sed` before the build (and fails if the line has changed); sway starts it with `SDL_VIDEO_ALLOW_SCREENSAVER=1` so SDL does not add its own inhibitor. swayidle 1.8 has no option to ignore inhibitors.
+		- runs in the background (`flipclock &` in the swayidle line): swayidle is started with `-w`, which makes it wait for each command to finish, and while it waits it does not react to input. With the clock in the foreground, input did nothing; `Esc` closed the clock, and only then did swayidle run the late `resume` and show the lock screen.
 		- check: while the clock runs, `swaymsg -t get_tree` shows `"idle_inhibitors": {"user": "none", "application": "none"}` for `app_id` `flipclock`
 		- look: `~/.config/flipclock.conf` (chezmoi): black background, `#161616` cards, light grey digits, 12-hour (`ampm = true`). Other options (`ampm`, `show_second`, `font`, `text_scale`, `card_scale`): see `dists/flipclock.conf` in its source
 		- preview: `SDL_VIDEODRIVER=wayland flipclock`
