@@ -48,6 +48,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 	- status bar (swaybar): [i3-status-rust](https://github.com/greshake/i3status-rust)
 	  - [upower](https://packages.debian.org/bullseye/upower) for battery monitoring
 	  - fonts can be added with Unicode also, [see this](https://github.com/greshake/i3status-rust/blob/master/doc/themes.md#available-icon-overrides)
+	  - blocks and how to change them: see **Status bar (i3status-rs)** in the set-up section below
 - Input method: [ibus](https://github.com/ibus/ibus)
 	- Malayalam input method : [varnam project](https://varnamproject.github.io/#)
 	- Emojis: [uni-emoji](https://github.com/salty-horse/ibus-uniemoji)
@@ -103,6 +104,7 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		 - status: `sudo wg show`
 		 - no kill switch: traffic goes out unprotected if the tunnel drops
 	 - Tailscale
+		 - status in the bar: i3status-rs `vpn` block with the `tailscale` driver; see **Status bar (i3status-rs)** below
  - Password Manager
    - [BitWarden]( https://bitwarden.com/)
    - [BitWardenCLI](https://bitwarden.com/help/cli/#quick-start)
@@ -361,8 +363,52 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 - **Bluetooth headset and battery level**
 	- manager: `bluetui` (hm, `desktop-apps`); pair, trust and connect there. A trusted device reconnects when it is switched on.
 	- the i3status-rs `bluetooth` block shows the battery level that BlueZ reports (`$percentage`); right-click the block to connect or disconnect
-	- check: `bluetoothctl info <MAC>` shows a `Battery Percentage` line. If it does not, BlueZ's experimental features may be needed.
+	- how the level gets there: the headset (Sennheiser ACCENTUM Plus) sends its battery level over HFP (the hands-free profile). PipeWire (WirePlumber's `spa.bluez5` module) reads it and registers it with BlueZ as a battery provider. BlueZ then adds `org.bluez.Battery1` to the device. No BlueZ experimental flag is needed (BlueZ 5.82, PipeWire 1.4.2).
+	- the headset also lists a GATT Battery Service, but that only works over a Bluetooth LE link. On the normal (classic) link, reading it fails with `Not connected`.
+	- check: `bluetoothctl info <MAC>` shows a `Battery Percentage` line, and `upower -e` lists `headset_dev_<MAC>`
+	- if the level is missing while the headset is connected: reconnect the headset. Once, the level did not appear for a whole session; the cause is not known.
+	- debug: turn on PipeWire Bluetooth debug logs, reconnect, then look for the battery lines:
+
+		```sh
+		systemctl --user set-environment WIREPLUMBER_DEBUG='spa.bluez5*:4'
+		systemctl --user restart wireplumber
+		journalctl --user -u wireplumber -b --since "-5min" | grep -iE "battery|IPHONEACCEV|XEVENT|XAPL"
+		systemctl --user unset-environment WIREPLUMBER_DEBUG
+		systemctl --user restart wireplumber
+		```
+
+		Expected when it works: `process_hfp_hf_indicator: battery level: 80%`, `Registered Battery Provider`, `Created virtual battery for <MAC>`.
 	- the headset MAC is in chezmoi `.chezmoidata.toml` (`headphones_mac`); the i3status-rs config and the fish `bt` abbr are templates that read it
+
+- **Status bar (i3status-rs)**
+	- config: chezmoi `private_dot_config/i3status-rust/config.toml.tmpl` (template: it reads `headphones_mac`). sway starts it from the `bar` section of the sway config.
+	- after a change: `chezmoi apply ~/.config/i3status-rust/config.toml`, then `pkill -USR2 -x i3status-rs` to reload the bar without restarting sway
+	- test a config before applying: `chezmoi cat ~/.config/i3status-rust/config.toml > /tmp/bar.toml`, then `timeout 8 i3status-rs /tmp/bar.toml` prints the bar as JSON, one line per update
+	- blocks, left to right:
+
+		| Block | Shows | Notes |
+		|---|---|---|
+		| `packages` | apt updates | hidden when up to date; checks every 30 min |
+		| `docker` | running/total containers | needs the `docker` group |
+		| `music` | MPRIS player, title, play/next | `mpris-proxy` also lists the headset as a player |
+		| `disk_space` | free space | right-click to refresh |
+		| `memory` | used % | click for swap |
+		| `cpu` | load bar and % | click for frequency |
+		| `temperature` | max CPU temp | chip `*-isa-*` (coretemp) |
+		| `bluetooth` | headset icon and battery % | see **Bluetooth headset and battery level** |
+		| `sound` (output) | icon per sink, volume | icons are mapped by sink `node.name` |
+		| `sound` (source) | microphone | |
+		| `net` Ethernet | download speed | device regex `^(en[ops]\|eth)` |
+		| `net` Wi-Fi | SSID / signal | device regex `^wl` |
+		| `vpn` (Tailscale) | closed lock `TS` (good colour) when connected, open lock `TS` (warning colour) when not | |
+		| `time` | date and time | |
+		| `battery` | laptop battery % | UPower `DisplayDevice` |
+
+	- sound icons: list sinks with `wpctl status`, get the name with `wpctl inspect <id>` (`node.name`). PipeWire names Bluetooth sinks `bluez_output.<MAC>.<n>`.
+	- laptop battery %: the ThinkPad charge threshold makes UPower report `pending-charge`. i3status-rs maps that to `NotCharging`, whose default format hides the %. The config sets `not_charging_format` to show it.
+	- Tailscale block: it runs `tailscale status --json` every 10 s. Left-click runs `tailscale up` / `tailscale down`, which needs `sudo tailscale set --operator=$USER` (not set now, so the click fails and changes nothing).
+	- Tailscale icons: the built-in disconnected icon is `net_wired`, which this config overrides to the Ethernet icon. So the config writes its own glyphs: `\uf023` (lock) and `\uf3c1` (open lock), from Font Awesome 6 Solid.
+	- removed (2026-12): USB Ethernet `net` block (no adapter, showed `×`), `uptime`, and a VPN traffic `net` block (not needed).
 
 - **Migrating data from the old machine (rsync over SSH)**
 	- rsync is in hm `system-tools`. It is better than scp here: an interrupted copy continues when the same command runs again, `--dry-run` shows what would be copied, `--exclude` skips caches, and `-a` keeps permissions, timestamps and symlinks.
