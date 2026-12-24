@@ -457,6 +457,51 @@ Debian 13 (trixie), sway on Wayland, PipeWire audio. Tools are installed with `~
 		6. check: Settings, Community plugins lists the same plugins, enabled; the theme and hotkeys are the same
 		7. Remotely Save: its record of the last sync is stored in the Obsidian app data, not in the vault, so the first sync on the new machine compares all files again. Check its sync preview or log before the first full sync. Its settings, including the remote login, are in `.obsidian/plugins/remotely-save/data.json`: keep that file out of git and public places.
 	- paisa and ledger: `PAISA_CONFIG` and `LEDGER` in fish `conf.d/env.fish` point to `~/Notes/Notes/Finance/paisa/` (the old `dot_zshrc` still has the old path)
+
+- **Backups (restic + resticprofile to druv)**
+	- what: restic backups of this laptop to the homelab server druv, repository `sftp:druv:/mnt/system_backup/E470` (restic format version 2, compressed, encrypted). resticprofile runs restic as root from systemd timers. Config: chezmoi `~/.config/resticprofile/`.
+	- profiles (one repository; snapshots carry the tag `system` or `notes`, so files in both are stored once):
+
+		| Profile | Backs up | When | Retention / check |
+		|---|---|---|---|
+		| `system` | `/` and `/boot/efi` | daily 03:00 | keep within 2d, 7 daily, 4 weekly, 12 monthly, 2 yearly (forget after each backup, only this host's `system` snapshots); prune Sun 04:00; structure check Sun 05:00 |
+		| `notes` | `~/Notes` | every 6 h (00, 06, 12, 18) | keep within 2d, 30 daily, 8 weekly, 12 monthly |
+		| `data-check` | reads a random 5% of the stored data | 1st of each month 06:00 | |
+		| Backrest on druv | full data read on druv's own disk | 15th of each month 02:00 | check only, no prune or forget |
+
+	- `/boot/efi` is a separate vfat file system, so `one-file-system` skips it unless it is a source of its own. `/boot` and `/etc/fstab` are backed up (needed for a full restore).
+	- excludes (`exclude_files_list.txt`): system folders, caches, `node_modules`, `.venv`, `__pycache__`, `target`, `.dart_tool`, `.gradle`, `.mypy_cache`, `.ruff_cache`, `.pytest_cache`, `.ipynb_checkpoints`, Frappe `public/dist` and `logs`, and the Flutter `build` folders of the current projects. Any folder with `pyvenv.cfg` (a Python virtualenv) is skipped by `exclude-if-present`. `build` and `vendor` are not excluded by name, because some projects use them for source (`earth/apps/vendor`, frappe `core/workspace/build`, git branches `build/...`). A new Flutter project needs its own `build` line.
+	- missed runs: every timer has `Persistent=true`, so a run missed while the laptop was off starts at the next boot, after `network-online.target`. The lid switch is ignored and swayidle never suspends, so the 03:00 run happens with the lid closed.
+	- failure: `notify-fail.sh` (resticprofile `run-after-fail`) shows a critical dunst notification and writes a journal line. Output of scheduled runs: `journalctl -u 'resticprofile-*'`
+	- **LAN or Tailscale route**: restic connects with `ssh -F ~/.config/resticprofile/ssh_config druv -s sftp`. Its `ProxyCommand` `druv-connect.sh` tries druv's LAN address for 2 s and uses it when port 22 answers; otherwise it uses druv's Tailscale address. The route taken is printed (`druv-connect: LAN ...`).
+		- addresses are in `~/.config/resticprofile/druv.env`. chezmoi creates it only when it is missing and never overwrites it. After moving house (new router, new LAN address of druv) edit only this file:
+
+			```
+			DRUV_LAN_IP=192.168.2.154      # empty = always Tailscale
+			DRUV_TAILSCALE_IP=100.83.118.50
+			DRUV_SSH_PORT=22
+			```
+
+		- the script reads only these three keys; it does not run the file (root runs the script and the file is user-writable)
+		- `HostKeyAlias druv`: both routes must show druv's host key. On a foreign network, a device that uses the same LAN address fails the host key check and gets nothing.
+		- away from home without Tailscale the run fails (notification); the next run tries again. After a boot away from home, a catch-up run can start before Tailscale is connected and fail the same way.
+	- setup on a new install (hm, needs sudo; run in a terminal):
+		1. `make -C ~/hm backup` (restic, resticprofile to `/usr/local/bin`, socat, libnotify-bin) and `chezmoi apply`
+		2. `make -C ~/hm restic-druv-ssh`: root key `/root/.ssh/restic_druv`; on druv it is allowed only to run `sftp-server` (`restrict,command=...` in `authorized_keys`); copies druv's host key from your `known_hosts` to root's; test lists `/mnt/system_backup`
+		3. `make -C ~/hm restic-druv-init`: root-only password file `/etc/resticprofile/druv-E470.password` (random) and the repository. Skipped when it already exists. Save the password in Bitwarden (`sudo cat` the file): without it the backups cannot be read.
+		4. `rp_notes_run`, `rp_dry_run`, `rp_run` (first system backup: 25 GB read, 16.4 GB stored, 25 min over the LAN)
+		5. `rp_schedule`, check with `systemctl list-timers 'resticprofile*'`
+	- the SFTP-only key can still read and delete all files of the `druv` user over SFTP (a chroot needs an `sshd_config` change on druv; pruning from the laptop needs delete). The offsite B2 copy is the protection against a compromised laptop deleting the backups.
+	- fish aliases (`conf.d/abbr.fish`): `restic_repo_ls` (snapshots), `restic_stats`, `restic_repo_unlock`, `rp_dry_run`, `rp_run`, `rp_notes_run`, `rp_schedule`, `rp_remove_schedule`, `rp_schedule_status`
+	- restore only the notes (also on a new machine; it needs the password from Bitwarden and SSH access to druv). restic downloads only the data of those files, plus the small index and snapshot list:
+
+		```
+		restic -r sftp:druv@druv:/mnt/system_backup/E470 snapshots --tag notes
+		restic -r sftp:druv@druv:/mnt/system_backup/E470 restore latest --tag notes --target ~/restore
+		```
+
+	- Backrest on druv (Docker `garethgeorge/backrest:v1.14.1`, UI port 9898, `/mnt/system_backup` mounted at `/repos`): repository `E470` at `/repos/E470`, only for the monthly full data check on druv's own disk. Prune is disabled there: the laptop does forget and prune, and two places with different rules would delete each other's snapshots.
+
 ## Issues faced
 
 - sound issue in ThinkPad E14 gen 2
